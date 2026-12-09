@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="format-detection" content="telephone=no" />
-  <title>苏韵小厨 · 今日减脂一锅出食谱</title>
+  <title>治愈小厨 · 自选减脂家常一锅出食谱</title>
   <style>
     :root {
       --bg-cream: #FFFDF7;
@@ -47,36 +47,23 @@
       background-position: 0 0, 16px 16px;
       color: var(--text-main);
       line-height: 1.6;
-      padding: 16px 14px 48px;
+      padding: 16px 16px 48px;
       min-height: 100vh;
     }
 
-    .container {
-      max-width: 1140px;
+    .app-wrapper {
+      max-width: 1380px;
       margin: 0 auto;
-    }
-
-    /* 微信内打开提示条（JS正常运行时会自动隐藏） */
-    .wechat-notice {
-      background: #FFF4E4;
-      border: 1.5px solid #F9D5A7;
-      color: #8C5828;
-      font-size: 0.8rem;
-      padding: 9px 12px;
-      border-radius: 14px;
-      margin-bottom: 12px;
-      line-height: 1.45;
-      text-align: center;
     }
 
     /* 顶部标题区 */
     header {
       text-align: center;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-radius: 22px;
-      padding: 20px 16px;
+      padding: 18px 16px;
       margin-bottom: 16px;
       box-shadow: var(--shadow-soft);
       border: 2px solid #FFF0EB;
@@ -86,12 +73,12 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .mascot-svg {
-      width: 54px;
-      height: 54px;
+      width: 48px;
+      height: 48px;
       flex-shrink: 0;
       filter: drop-shadow(0 4px 6px rgba(0,0,0,0.06));
       animation: float 3.2s ease-in-out infinite;
@@ -102,12 +89,8 @@
       50% { transform: translateY(-4px); }
     }
 
-    .header-text {
-      min-width: 0;
-    }
-
     h1 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
       color: var(--text-main);
       letter-spacing: 0.3px;
@@ -115,31 +98,219 @@
     }
 
     .subtitle {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-sub);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
-    /* 热量统计条与主操作区 */
+    /* 左右分栏主体 */
+    .layout-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    /* 左侧固定点餐菜单栏 */
+    .sidebar {
+      width: 295px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+      border: 2px solid var(--matcha-light);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed #EFE5DA;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #EADFD5;
+      background: #FFFDFB;
+      font-size: 0.83rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--peach-dark);
+    }
+
+    /* 左侧三餐分类折叠/切换标签 */
+    .meal-filter-tabs {
+      display: flex;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .filter-tab {
+      flex: 1;
+      border: 1px solid #EADFD5;
+      background: #FFF9F5;
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-tab.active {
+      background: var(--peach-dark);
+      color: #FFFFFF;
+      border-color: var(--peach-dark);
+    }
+
+    .sidebar-scroll {
+      overflow-y: auto;
+      padding-right: 4px;
+      flex: 1;
+    }
+
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: #E5D7CA;
+      border-radius: 999px;
+    }
+
+    .menu-group {
+      margin-bottom: 14px;
+    }
+
+    .menu-group-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .menu-group-title.bf { background: #FFF4E4; color: #9C6226; }
+    .menu-group-title.lu { background: #FFEBE8; color: #A84441; }
+    .menu-group-title.dn { background: #E8F5F0; color: #3D6B5E; }
+
+    .menu-list {
+      list-style: none;
+    }
+
+    .menu-item-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.81rem;
+      color: #5C4E44;
+      padding: 6px 8px;
+      border-radius: 9px;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .menu-item-btn:hover {
+      background: #FFF7F4;
+      color: #C85A53;
+    }
+
+    .menu-item-left {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .menu-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #A69588;
+      flex-shrink: 0;
+    }
+
+    .menu-name-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .selected-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--peach-dark);
+      color: #FFFFFF;
+      flex-shrink: 0;
+      display: none;
+    }
+
+    /* 选中状态 */
+    .menu-item-btn.selected {
+      background: #FFF0EC;
+      border-color: #FCD5CE;
+      color: #B84A47;
+      font-weight: 700;
+    }
+
+    .menu-item-btn.selected .menu-num {
+      color: #B84A47;
+    }
+
+    .menu-item-btn.selected .selected-badge {
+      display: inline-block;
+    }
+
+    /* 右侧主界面 */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* 顶部动态热量统计条 */
     .dashboard-bar {
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-radius: 20px;
       padding: 16px 20px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow-soft);
       border: 2px solid var(--matcha-light);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .kcal-summary {
-      flex: 1;
-      min-width: 240px;
     }
 
     .kcal-header {
@@ -152,12 +323,9 @@
     }
 
     .kcal-title {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.95rem;
       color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 5px;
     }
 
     .kcal-numbers {
@@ -185,8 +353,17 @@
       height: 100%;
       background: linear-gradient(90deg, var(--matcha), var(--peach));
       border-radius: 999px;
-      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: width 0.4s ease;
       width: 100%;
+    }
+
+    .dashboard-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
     }
 
     .kcal-breakdown {
@@ -194,26 +371,20 @@
       gap: 8px 14px;
       font-size: 0.82rem;
       color: var(--text-sub);
-      margin-top: 8px;
       flex-wrap: wrap;
-      align-items: center;
     }
 
     .macro-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
     }
 
     .macro-badge {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
     }
 
     .macro-carb {
@@ -234,39 +405,11 @@
       border: 1px solid #C7E6DA;
     }
 
-    .btn-main-generate {
-      background: linear-gradient(135deg, #FF9E8D 0%, #F28482 100%);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 26px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(242, 132, 130, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      white-space: nowrap;
-      min-height: 46px;
-    }
-
-    .btn-main-generate:active {
-      transform: scale(0.97);
-    }
-
-    /* 手机端快速跳转锚点栏（桌面端隐藏） */
-    .mobile-quick-nav {
-      display: none;
-    }
-
-    /* 三餐卡片网格 */
+    /* 主界面三餐卡片网格（只展示当前选中的 1早 + 1午 + 1晚） */
     .meals-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
 
     .meal-card {
@@ -275,25 +418,15 @@
       padding: 18px;
       box-shadow: var(--shadow-soft);
       border: 2px solid transparent;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
       display: flex;
       flex-direction: column;
-      scroll-margin-top: 72px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     @media (hover: hover) {
       .meal-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-3px);
         box-shadow: var(--shadow-hover);
-      }
-      .btn-main-generate:hover {
-        transform: translateY(-2px) scale(1.02);
-        box-shadow: 0 9px 22px rgba(242, 132, 130, 0.45);
-      }
-      .btn-refresh-one:hover {
-        background: var(--peach-light);
-        border-color: var(--peach);
-        color: #8C3B39;
       }
     }
 
@@ -301,7 +434,6 @@
     .meal-card.lunch { border-color: #FCD5CE; }
     .meal-card.dinner { border-color: #D8E2DC; }
 
-    /* 卡片顶部 */
     .meal-card-header {
       display: flex;
       align-items: center;
@@ -320,13 +452,13 @@
     }
 
     .animal-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       flex-shrink: 0;
     }
 
@@ -334,58 +466,37 @@
     .lunch .animal-avatar { background: #FFEBE8; }
     .dinner .animal-avatar { background: var(--matcha-light); }
 
-    .meal-title-group {
-      min-width: 0;
-    }
-
     .meal-title-group h2 {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.3;
     }
 
     .meal-kcal-tag {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--peach-dark);
       display: block;
       margin-top: 2px;
     }
 
-    .btn-refresh-one {
-      background: #FFF9F2;
-      color: var(--text-main);
-      border: 1.5px solid #EDDCD2;
+    .selected-code-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
       border-radius: 999px;
-      padding: 8px 13px;
-      min-height: 38px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      background: #FFF5F2;
+      color: var(--peach-dark);
+      border: 1px solid #FCD5CE;
       flex-shrink: 0;
-      transition: all 0.15s ease;
     }
 
-    .btn-refresh-one:active {
-      background: var(--peach-light);
-      transform: scale(0.95);
-    }
-
-    /* 菜品块 */
     .dish-item {
       background: #FFFDFB;
       border: 1.5px solid #F5ECE3;
       border-radius: 16px;
       padding: 13px 14px;
-      margin-bottom: 12px;
-    }
-
-    .dish-item:last-child {
-      margin-bottom: 0;
     }
 
     .dish-header {
@@ -410,7 +521,7 @@
     }
 
     .flavor-tag {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       padding: 2px 9px;
       border-radius: 999px;
@@ -419,7 +530,7 @@
     }
 
     .dish-kcal-pill {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: #B57F45;
       background: #FFF7E6;
@@ -428,7 +539,7 @@
     }
 
     .dish-macro-pill {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: #6B5E54;
       background: #F6F1EC;
@@ -436,7 +547,6 @@
       border-radius: 8px;
     }
 
-    /* 生重清单 */
     .section-label {
       font-size: 0.8rem;
       font-weight: 800;
@@ -449,7 +559,7 @@
     }
 
     .portion-hint {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
       color: #D96B68;
       background: #FFF0ED;
@@ -465,7 +575,7 @@
     }
 
     .ing-chip {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       background: #FFFFFF;
       border: 1.5px solid #EAE0D5;
       border-radius: 10px;
@@ -483,7 +593,7 @@
 
     .ing-chip .single-note {
       color: #8C7E74;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
     }
 
     .ing-chip.checked {
@@ -498,11 +608,10 @@
       color: #93A39E;
     }
 
-    /* 烹饪步骤 */
     .steps-list {
       list-style: none;
       counter-reset: step-counter;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: #574B42;
       line-height: 1.65;
     }
@@ -510,7 +619,7 @@
     .steps-list li {
       counter-increment: step-counter;
       position: relative;
-      padding-left: 24px;
+      padding-left: 23px;
       margin-bottom: 7px;
     }
 
@@ -528,7 +637,7 @@
       border-radius: 50%;
       background: var(--peach-light);
       color: #9E4745;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -537,219 +646,111 @@
 
     .tip-box {
       margin-top: 12px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       background: #F4FAF7;
       border-left: 3px solid var(--matcha);
       border-radius: 0 10px 10px 0;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--matcha-dark);
       line-height: 1.55;
     }
 
     .pop-in {
-      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes popIn {
-      0% { opacity: 0.4; transform: scale(0.98); }
+      0% { opacity: 0.45; transform: scale(0.985); }
       100% { opacity: 1; transform: scale(1); }
     }
 
     footer {
       text-align: center;
-      margin-top: 28px;
+      margin-top: 24px;
       font-size: 0.82rem;
       color: var(--text-sub);
-      padding: 0 8px;
     }
 
-    .mobile-floating-bar {
+    /* 手机端抽屉菜单按钮与遮罩 */
+    .mobile-menu-btn {
       display: none;
     }
 
-    /* ==================== 手机端响应式专项适配 ==================== */
-    @media (max-width: 900px) {
+    .sidebar-backdrop {
+      display: none;
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 1180px) {
       .meals-grid {
         grid-template-columns: 1fr;
-        gap: 16px;
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 820px) {
       body {
-        padding: 12px 12px calc(86px + var(--safe-bottom));
+        padding: 12px 12px calc(78px + var(--safe-bottom));
       }
 
-      header {
-        padding: 16px 12px;
-        border-radius: 18px;
-        margin-bottom: 12px;
-      }
-
-      .mascot-row {
-        gap: 8px;
-      }
-
-      .mascot-svg {
-        width: 42px;
-        height: 42px;
-      }
-
-      h1 {
-        font-size: 1.25rem;
-      }
-
-      .subtitle {
-        font-size: 0.78rem;
-      }
-
-      .dashboard-bar {
-        padding: 14px 15px;
-        border-radius: 18px;
-        margin-bottom: 12px;
-      }
-
-      .dashboard-bar .btn-main-generate {
-        display: none;
-      }
-
-      .kcal-title {
-        font-size: 0.88rem;
-      }
-
-      .kcal-numbers {
-        font-size: 1.05rem;
-      }
-
-      .kcal-breakdown {
-        font-size: 0.78rem;
-        gap: 6px 12px;
-      }
-
-      .mobile-quick-nav {
-        display: flex;
-        position: sticky;
-        top: 8px;
-        z-index: 40;
-        background: rgba(255, 253, 247, 0.92);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        padding: 6px;
-        border-radius: 999px;
-        margin-bottom: 14px;
-        box-shadow: 0 4px 14px rgba(74, 63, 53, 0.08);
-        border: 1.5px solid #F3E9DC;
-        gap: 6px;
-      }
-
-      .nav-pill {
-        flex: 1;
-        text-align: center;
-        text-decoration: none;
-        font-size: 0.84rem;
-        font-weight: 700;
-        color: var(--text-main);
-        padding: 7px 4px;
-        border-radius: 999px;
-        background: #FFFFFF;
-        border: 1px solid #F3EAE0;
-      }
-
-      .nav-pill:active {
-        background: var(--peach-light);
-        color: #8C3B39;
-      }
-
-      .meal-card {
-        padding: 15px;
-        border-radius: 18px;
-        scroll-margin-top: 62px;
-      }
-
-      .animal-avatar {
-        width: 38px;
-        height: 38px;
-        font-size: 1.3rem;
-        border-radius: 12px;
-      }
-
-      .meal-title-group h2 {
-        font-size: 1.02rem;
-      }
-
-      .btn-refresh-one {
-        padding: 7px 12px;
-        font-size: 0.82rem;
-      }
-
-      .dish-item {
-        padding: 12px;
-        border-radius: 14px;
-      }
-
-      .ing-chip {
-        font-size: 0.8rem;
-        padding: 5px 8px;
-      }
-
-      .steps-list {
-        font-size: 0.86rem;
-      }
-
-      .mobile-floating-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
+      .sidebar {
         position: fixed;
         left: 0;
-        right: 0;
+        top: 0;
         bottom: 0;
-        z-index: 50;
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        padding: 10px 14px calc(10px + var(--safe-bottom));
-        border-top: 1.5px solid #F3EAE0;
-        box-shadow: 0 -6px 20px rgba(74, 63, 53, 0.08);
+        width: 295px;
+        max-height: 100vh;
+        border-radius: 0 22px 22px 0;
+        z-index: 100;
+        transform: translateX(-105%);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      .floating-kcal-mini {
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(74, 63, 53, 0.35);
+        backdrop-filter: blur(2px);
+        z-index: 90;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+      }
+
+      .sidebar-backdrop.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .mobile-menu-btn {
         display: flex;
-        flex-direction: column;
-        padding-left: 4px;
-      }
-
-      .floating-kcal-mini span:first-child {
-        font-size: 0.72rem;
-        color: var(--text-sub);
-        font-weight: 600;
-      }
-
-      .floating-kcal-mini strong {
-        font-size: 1.05rem;
-        color: var(--peach-dark);
-        font-weight: 800;
-      }
-
-      .mobile-floating-bar .btn-main-generate {
-        flex: 1;
-        max-width: 230px;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        position: fixed;
+        right: 16px;
+        bottom: calc(18px + var(--safe-bottom));
+        z-index: 80;
+        background: linear-gradient(135deg, #FF9E8D 0%, #F28482 100%);
+        color: #FFFFFF;
+        border: none;
+        border-radius: 999px;
         padding: 12px 18px;
-        font-size: 0.96rem;
-        min-height: 44px;
+        font-size: 0.92rem;
+        font-weight: 800;
+        box-shadow: 0 6px 20px rgba(242, 132, 130, 0.45);
+        cursor: pointer;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- 微信/QQ 预览器提示（正常浏览器打开会自动隐藏） -->
-    <div class="wechat-notice" id="wechat-notice">
-      💡 当前处于App内置静态预览模式，已为您展示今日默认食谱；如需点击「换一换」随机生成，请点右上角 <strong>···</strong> 选择<strong>「在浏览器中打开」</strong>哦～
-    </div>
-
-    <!-- 顶部治愈系动物主厨横幅 -->
+  <div class="app-wrapper">
+    <!-- 顶部横幅 -->
     <header>
       <div class="mascot-row">
         <svg class="mascot-svg" viewBox="0 0 100 100" aria-hidden="true">
@@ -769,9 +770,9 @@
           <path d="M46 67 Q50 71 54 67" stroke="#4A3F35" stroke-width="2.2" fill="none" stroke-linecap="round"/>
         </svg>
 
-        <div class="header-text">
-          <h1>苏韵小厨 · 今日减脂一锅出食谱</h1>
-          <p class="subtitle">碳水50% · 蛋白25% · 脂肪25%｜午晚一道菜省心备餐 · 双人精准控卡</p>
+        <div>
+          <h1>治愈小厨 · 今日自选减脂家常一锅出</h1>
+          <p class="subtitle">在左侧菜单自由点选早 / 午 / 晚餐，右侧实时搭配您专属的今日三餐与精准热量</p>
         </div>
 
         <svg class="mascot-svg" viewBox="0 0 100 100" aria-hidden="true" style="animation-delay: 0.6s;">
@@ -792,986 +793,1605 @@
       </div>
     </header>
 
-    <!-- 今日总热量统计条 & 桌面端主刷新按钮 -->
-    <section class="dashboard-bar">
-      <div class="kcal-summary">
-        <div class="kcal-header">
-          <div class="kcal-title">🐾 今日单人预估总热量（减脂黄金比 50:25:25）</div>
-          <div class="kcal-numbers">
-            <span id="single-total-kcal">1300</span> kcal / 人
-            <span class="sub-dual">（双人约 <span id="dual-total-kcal">2600</span> kcal）</span>
+    <div class="layout-body">
+      <!-- 左侧选择菜单栏 -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title">
+            <span>📋 点击选择今日三餐</span>
+          </div>
+          <input type="text" class="search-input" id="menu-search" placeholder="🔍 搜索菜名或食材（如：牛肉、虾仁）..." oninput="filterMenu(this.value)" />
+          <div class="meal-filter-tabs">
+            <button class="filter-tab active" onclick="filterGroup('all', this)">全部(66)</button>
+            <button class="filter-tab" onclick="filterGroup('breakfast', this)">早(6)</button>
+            <button class="filter-tab" onclick="filterGroup('lunch', this)">午(30)</button>
+            <button class="filter-tab" onclick="filterGroup('dinner', this)">晚(30)</button>
           </div>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="kcal-progress"></div>
+        <div class="sidebar-scroll" id="sidebar-scroll">
+          <!-- JS 自动生成左侧点餐菜单 -->
         </div>
-        <div class="kcal-breakdown" id="kcal-breakdown">
-          <span>🐣 早餐：<strong>390</strong> kcal</span>
-          <span>🐱 午餐：<strong>520</strong> kcal</span>
-          <span>🐶 晚餐：<strong>390</strong> kcal</span>
-        </div>
-        <div class="macro-pills" id="macro-pills">
-          <span class="macro-badge macro-carb">🌾 碳水 163g (50%)</span>
-          <span class="macro-badge macro-protein">🥩 蛋白质 81g (25%)</span>
-          <span class="macro-badge macro-fat">🥑 脂肪 36g (25%)</span>
-        </div>
-      </div>
+      </aside>
 
-      <button class="btn-main-generate" onclick="generateAllMeals()">
-        <span>🎲</span> 随机生成今日食谱
-      </button>
-    </section>
-
-    <!-- 手机端三餐快速定位栏 -->
-    <nav class="mobile-quick-nav" aria-label="三餐快捷导航">
-      <a href="#card-breakfast" class="nav-pill">🐣 早餐 <span id="nav-bf-kcal">390kcal</span></a>
-      <a href="#card-lunch" class="nav-pill">🐱 午餐 <span id="nav-lu-kcal">520kcal</span></a>
-      <a href="#card-dinner" class="nav-pill">🐶 晚餐 <span id="nav-dn-kcal">390kcal</span></a>
-    </nav>
-
-    <!-- 三餐卡片容器（内置首屏静态兜底内容，确保无JS环境也能完整展示） -->
-    <main class="meals-grid">
-      <!-- 早餐卡片 -->
-      <article class="meal-card breakfast" id="card-breakfast">
-        <div class="meal-card-header">
-          <div class="meal-badge-wrap">
-            <div class="animal-avatar">🐣</div>
-            <div class="meal-title-group">
-              <h2>快手早餐 · 占30%</h2>
-              <span class="meal-kcal-tag" id="kcal-breakfast">单人约 390 kcal（双人 780 kcal）</span>
+      <!-- 右侧主界面：统计条 + 选中的1早1午1晚 -->
+      <main class="main-area">
+        <section class="dashboard-bar">
+          <div class="kcal-header">
+            <div class="kcal-title">🐾 当前所选三餐 · 单人预估总热量（黄金比例 50:25:25）</div>
+            <div class="kcal-numbers">
+              <span id="single-total-kcal">1300</span> kcal / 人
+              <span class="sub-dual">（双人约 <span id="dual-total-kcal">2600</span> kcal）</span>
             </div>
           </div>
-          <button class="btn-refresh-one" onclick="refreshSingleMeal('breakfast')" title="单独更换早餐">
-            🔄 换一换
-          </button>
-        </div>
-        <div id="content-breakfast">
-          <div class="dish-item">
-            <div class="dish-header">
-              <div class="dish-name">🥘 全麦馒头水煮蛋 + 鲜奶番茄坚果盘</div>
-              <div class="dish-meta-tags">
-                <span class="flavor-tag">5分钟免开火</span>
-                <span class="dish-kcal-pill">390 kcal/人</span>
-                <span class="dish-macro-pill">碳49g · 蛋23g · 脂11g</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="kcal-progress"></div>
+          </div>
+          <div class="dashboard-bottom">
+            <div class="kcal-breakdown" id="kcal-breakdown"></div>
+            <div class="macro-pills" id="macro-pills"></div>
+          </div>
+        </section>
+
+        <!-- 主界面三餐展示区（严格展示选中的 1份早餐 + 1份午餐 + 1份晚餐） -->
+        <div class="meals-grid">
+          <!-- 早餐卡片 -->
+          <article class="meal-card breakfast" id="card-breakfast">
+            <div class="meal-card-header">
+              <div class="meal-badge-wrap">
+                <div class="animal-avatar">🐣</div>
+                <div class="meal-title-group">
+                  <h2>已选早餐 · 占30%</h2>
+                  <span class="meal-kcal-tag" id="kcal-breakfast"></span>
+                </div>
               </div>
+              <span class="selected-code-pill" id="code-breakfast">早01</span>
             </div>
-            <div class="section-label">
-              <span>⚖️ 精确生重（点选划掉）</span>
-              <span class="portion-hint">粗体为双人总重</span>
-            </div>
-            <div class="ingredients-list">
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">鸡蛋(白煮蛋) <strong>2个(约110g)</strong><span class="single-note"> (单人1个55g)</span></span>
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">低脂纯牛奶 <strong>500ml</strong><span class="single-note"> (单人250ml)</span></span>
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">全麦老面馒头(生重) <strong>150g</strong><span class="single-note"> (单人75g)</span></span>
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">千禧小番茄(洗净) <strong>200g</strong><span class="single-note"> (单人100g)</span></span>
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">原味核桃仁(去壳) <strong>12g(约3半)</strong><span class="single-note"> (单人6g)</span></span>
-            </div>
-            <div class="section-label"><span>⏱️ 5-10分钟快手备餐</span></div>
-            <ol class="steps-list">
-              <li>【蛋+主食】煮蛋器或小锅冷水下鸡蛋，蒸屉上放全麦馒头，水开后计时8分钟同步熟透。</li>
-              <li>【奶】低脂牛奶倒入杯中（喜欢温热可微波炉高火叮45秒）。</li>
-              <li>【果+坚果】小番茄盐水浸泡冲洗干净，搭配原味核桃仁装盘即可开吃。</li>
-            </ol>
-          </div>
-          <div class="tip-box">🐰 <strong>营养师小贴士：</strong>5分钟快手经典五件套！全麦馒头搭配低脂奶和白煮蛋，精准锁定50%慢碳与25%优质蛋白，蛋黄与核桃提供健康脂肪。</div>
-        </div>
-      </article>
+            <div id="content-breakfast"></div>
+          </article>
 
-      <!-- 午餐卡片（精简为一道菜+主食） -->
-      <article class="meal-card lunch" id="card-lunch">
-        <div class="meal-card-header">
-          <div class="meal-badge-wrap">
-            <div class="animal-avatar">🐱</div>
-            <div class="meal-title-group">
-              <h2>一锅出午餐 · 占40%</h2>
-              <span class="meal-kcal-tag" id="kcal-lunch">单人约 520 kcal（双人 1040 kcal）</span>
-            </div>
-          </div>
-          <button class="btn-refresh-one" onclick="refreshSingleMeal('lunch')" title="单独更换午餐">
-            🔄 换一换
-          </button>
-        </div>
-        <div id="content-lunch">
-          <div class="dish-item">
-            <div class="dish-header">
-              <div class="dish-name">🥘 青椒百叶炒里脊丝 + 二米杂粮饭</div>
-              <div class="dish-meta-tags">
-                <span class="flavor-tag">一道荤素合炒</span>
-                <span class="dish-kcal-pill">520 kcal/人</span>
-                <span class="dish-macro-pill">碳65g · 蛋33g · 脂14g</span>
+          <!-- 午餐卡片 -->
+          <article class="meal-card lunch" id="card-lunch">
+            <div class="meal-card-header">
+              <div class="meal-badge-wrap">
+                <div class="animal-avatar">🐱</div>
+                <div class="meal-title-group">
+                  <h2>已选午餐 · 占40%</h2>
+                  <span class="meal-kcal-tag" id="kcal-lunch"></span>
+                </div>
               </div>
+              <span class="selected-code-pill" id="code-lunch">午01</span>
             </div>
-            <div class="section-label">
-              <span>⚖️ 精确生重（点选划掉）</span>
-              <span class="portion-hint">粗体为双人总重</span>
-            </div>
-            <div class="ingredients-list">
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">猪里脊肉(切丝) <strong>170g</strong><span class="single-note"> (单人85g)</span></span>
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">江苏薄百叶(切丝) <strong>120g</strong><span class="single-note"> (单人60g)</span></span>
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">薄皮青椒+胡萝卜丝 <strong>240g</strong><span class="single-note"> (单人120g)</span></span>
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">大米+糙米(生重) <strong>160g</strong><span class="single-note"> (单人80g)</span></span>
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">食用油 <strong>12g</strong><span class="single-note"> (单人6g)</span></span>
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">生抽/蚝油/豆瓣酱 <strong>12g/6g/5g</strong><span class="single-note"> (单人减半)</span></span>
-            </div>
-            <div class="section-label"><span>👩‍🍳 一锅出省心做法</span></div>
-            <ol class="steps-list">
-              <li>电饭煲提前蒸好二米饭；猪里脊切丝加5g生抽、少许白胡椒抓匀；百叶丝沸水焯烫30秒捞出。</li>
-              <li>不粘锅放6g油滑炒肉丝至变色盛出；留底油加6g油，小火爆香蒜片与5g豆瓣酱。</li>
-              <li>下青椒丝、胡萝卜丝和百叶丝大火翻炒45秒，倒回肉丝，淋入剩余生抽和蚝油翻匀出锅，一盘搞定全餐营养。</li>
-            </ol>
-          </div>
-          <div class="tip-box">🐰 <strong>营养师小贴士：</strong>将高蛋白里脊、豆香百叶与双色时蔬合炒成一道硬菜！只洗一次锅，80g生米刚好撑起午餐50%碳水供能比。</div>
-        </div>
-      </article>
+            <div id="content-lunch"></div>
+          </article>
 
-      <!-- 晚餐卡片（精简为一道菜+主食） -->
-      <article class="meal-card dinner" id="card-dinner">
-        <div class="meal-card-header">
-          <div class="meal-badge-wrap">
-            <div class="animal-avatar">🐶</div>
-            <div class="meal-title-group">
-              <h2>一锅出晚餐 · 占30%</h2>
-              <span class="meal-kcal-tag" id="kcal-dinner">单人约 390 kcal（双人 780 kcal）</span>
-            </div>
-          </div>
-          <button class="btn-refresh-one" onclick="refreshSingleMeal('dinner')" title="单独更换晚餐">
-            🔄 换一换
-          </button>
-        </div>
-        <div id="content-dinner">
-          <div class="dish-item">
-            <div class="dish-header">
-              <div class="dish-name">🥘 韭菜青椒烧嫩鸭血 + 杂粮饭</div>
-              <div class="dish-meta-tags">
-                <span class="flavor-tag">一道快手炖菜</span>
-                <span class="dish-kcal-pill">390 kcal/人</span>
-                <span class="dish-macro-pill">碳49g · 蛋25g · 脂10g</span>
+          <!-- 晚餐卡片 -->
+          <article class="meal-card dinner" id="card-dinner">
+            <div class="meal-card-header">
+              <div class="meal-badge-wrap">
+                <div class="animal-avatar">🐶</div>
+                <div class="meal-title-group">
+                  <h2>已选晚餐 · 占30%</h2>
+                  <span class="meal-kcal-tag" id="kcal-dinner"></span>
+                </div>
               </div>
+              <span class="selected-code-pill" id="code-dinner">晚01</span>
             </div>
-            <div class="section-label">
-              <span>⚖️ 精确生重（点选划掉）</span>
-              <span class="portion-hint">粗体为双人总重</span>
-            </div>
-            <div class="ingredients-list">
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">盒装鲜鸭血(切块) <strong>340g</strong><span class="single-note"> (单人170g)</span></span>
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">嫩韭菜段+青椒块 <strong>260g</strong><span class="single-note"> (单人130g)</span></span>
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">大米+燕麦米(生重) <strong>115g</strong><span class="single-note"> (单人57.5g)</span></span>
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">食用油 <strong>12g</strong><span class="single-note"> (单人6g)</span></span>
-              <span class="ing-chip" onclick="this.classList.toggle('checked')">生抽/豆瓣酱/水淀粉 <strong>10g/5g/4g</strong><span class="single-note"> (单人减半)</span></span>
-            </div>
-            <div class="section-label"><span>👩‍🍳 一锅出省心做法</span></div>
-            <ol class="steps-list">
-              <li>鸭血切厚片冷水下锅煮沸1分钟去腥捞出；备好韭菜段、青椒块与蒜末。</li>
-              <li>不粘锅放12g油爆香豆瓣酱、蒜末与青椒块，加半碗清水和生抽煮开。</li>
-              <li>滑入鸭血小火咕嘟2分钟入味，淋少许水淀粉勾薄芡，撒韭菜段翻匀即关火，配小碗杂粮饭超暖胃。</li>
-            </ol>
-          </div>
-          <div class="tip-box">🐰 <strong>营养师小贴士：</strong>鸭血几乎零脂肪且富含血红素铁，把青椒和韭菜一起烧入锅中，省去单独炒青菜的步骤，饱腹又轻松。</div>
+            <div id="content-dinner"></div>
+          </article>
         </div>
-      </article>
-    </main>
+      </main>
+    </div>
 
     <footer>
-      🐾 买菜/做菜小技巧：在浏览器中打开时，<strong>点击任意食材标签</strong>可打钩划掉已备好的原料；所有克数均为<strong>生重</strong>，出锅平分两份即可（全天碳水50% · 蛋白25% · 脂肪25%）～
+      🐾 买菜/做菜小技巧：<strong>点击任意食材标签</strong>可打钩划掉已备好的原料；所有克数均为<strong>生重</strong>，出锅平分两份即可～
     </footer>
   </div>
 
-  <!-- 手机端底部常驻悬浮操作栏 -->
-  <div class="mobile-floating-bar">
-    <div class="floating-kcal-mini">
-      <span>单人总计 (50:25:25)</span>
-      <strong><span id="float-single-kcal">1300</span> kcal</strong>
-    </div>
-    <button class="btn-main-generate" onclick="generateAllMeals()">
-      <span>🎲</span> 随机生成今日食谱
-    </button>
-  </div>
+  <!-- 手机端菜单遮罩与悬浮按钮 -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeMobileMenu()"></div>
+  <button class="mobile-menu-btn" onclick="openMobileMenu()">
+    <span>📋</span> 自选早午晚餐 (66套)
+  </button>
 
   <script>
     /**
-     * 食谱数据库：
-     * 全天目标：约 1300 kcal/人（碳水 50% ≈ 162g，蛋白质 25% ≈ 81g，脂肪 25% ≈ 36g）
-     * 早餐（6套）：约 390 kcal/人（碳 ~49g, 蛋 ~24g, 脂 ~11g）—— 保持原版5分钟快手组合结构
-     * 午餐（10套）：约 520 kcal/人（碳 ~65g, 蛋 ~33g, 脂 ~14g）—— 精简为【一道荤素合炒/焖菜 + 主食】
-     * 晚餐（10套）：约 390 kcal/人（碳 ~49g, 蛋 ~24g, 脂 ~11g）—— 精简为【一道快手荤素菜 + 主食】
+     * 完整食谱库：6套早餐 + 30套午餐 + 30套晚餐 = 66套
      */
-    const RECIPE_DB = {
+    const ALL_RECIPES = {
       breakfast: [
         {
           id: "bf_1",
+          name: "全麦贝果无油滑蛋 + 鲜奶黄瓜坚果盘",
+          flavor: "咖啡馆级快手",
           singleKcal: 390,
-          macros: { c: 49, p: 23, f: 11 },
-          tip: "5分钟快手经典五件套！全麦馒头配低脂纯牛奶和白煮蛋，精准锁定50%慢碳与25%优质蛋白，蛋黄与核桃提供健康脂肪。",
-          dishes: [
-            {
-              name: "全麦馒头水煮蛋 + 鲜奶番茄坚果盘",
-              flavor: "5分钟免开火",
-              singleKcal: 390,
-              macros: { c: 49, p: 23, f: 11 },
-              ingredients: [
-                { name: "鸡蛋(白煮蛋)", dual: "2个(约110g)", single: "1个(55g)" },
-                { name: "低脂纯牛奶", dual: "500ml", single: "250ml" },
-                { name: "全麦老面馒头(生重)", dual: "150g", single: "75g" },
-                { name: "千禧小番茄(洗净)", dual: "200g", single: "100g" },
-                { name: "原味核桃仁(去壳)", dual: "12g(约3半)", single: "6g(约1.5半)" }
-              ],
-              steps: [
-                "【蛋+主食】煮蛋器或小锅冷水下鸡蛋，蒸屉上放全麦馒头，水开后计时8分钟同步熟透。",
-                "【奶】低脂牛奶倒入杯中（喜欢温热可微波炉高火叮45秒）。",
-                "【果+坚果】小番茄盐水浸泡冲洗干净，搭配原味核桃仁装盘即可开吃。"
-              ]
-            }
-          ]
+          macros: { c: 49, p: 24, f: 11 },
+          ingredients: [
+            { name: "鸡蛋(嫩滑蛋)", dual: "2个(约110g)", single: "1个(55g)" },
+            { name: "低脂纯牛奶", dual: "500ml", single: "250ml" },
+            { name: "原味全麦贝果", dual: "140g(2个小号)", single: "70g(1个)" },
+            { name: "水果小黄瓜(切段)", dual: "220g", single: "110g" },
+            { name: "原味开心果仁(去壳)", dual: "12g", single: "6g" }
+          ],
+          steps: [
+            "【主食】全麦贝果对半切开，平底锅干烙1分钟或空气炸锅160℃复烤3分钟至外脆内韧。",
+            "【蛋】鸡蛋打散加1勺牛奶和少许黑胡椒海盐，不粘锅喷极少水雾小火推成嫩滑炒蛋夹入贝果。",
+            "【奶+果+坚果】水果黄瓜洗净切条，配低脂纯牛奶与开心果仁，饱腹又清爽。"
+          ],
+          tip: "原味全麦贝果低油低糖、嚼劲十足，能显著延长胃排空时间，搭配牛奶滑蛋，一上午都不会饿。"
         },
         {
           id: "bf_2",
-          singleKcal: 395,
-          macros: { c: 50, p: 23, f: 11 },
-          tip: "红心蜜薯天然香甜、富含膳食纤维，搭配无油焖煎蛋和脱脂/低脂牛奶，秋冬季节吃完整个人暖呼呼。",
-          dishes: [
-            {
-              name: "蒸红心蜜薯煎蛋 + 牛奶橙子巴旦木",
-              flavor: "香甜暖胃",
-              singleKcal: 395,
-              macros: { c: 50, p: 23, f: 11 },
-              ingredients: [
-                { name: "鸡蛋(无油煎蛋)", dual: "2个(约110g)", single: "1个(55g)" },
-                { name: "低脂纯牛奶", dual: "500ml", single: "250ml" },
-                { name: "红心蜜薯(生重)", dual: "280g", single: "140g" },
-                { name: "赣南脐橙(去皮果肉)", dual: "200g", single: "100g" },
-                { name: "原味巴旦木", dual: "14g(约10颗)", single: "7g(约5颗)" }
-              ],
-              steps: [
-                "【主食】红薯洗净切厚片，上锅蒸12分钟至软糯（也可前晚蒸好早上微波炉加热1分钟）。",
-                "【蛋】不粘锅喷极少水雾（不放油），打入鸡蛋撒少许黑胡椒海盐，小火焖煎3分钟。",
-                "【奶+果+坚果】橙子切瓣剥皮，配一杯温牛奶和5颗原味巴旦木，清爽饱腹。"
-              ]
-            }
-          ]
+          name: "紫薯酸奶泥水煮蛋 + 草莓核桃盘",
+          flavor: "甜品感低卡",
+          singleKcal: 390,
+          macros: { c: 49, p: 24, f: 11 },
+          ingredients: [
+            { name: "鸡蛋(白煮蛋)", dual: "2个(约110g)", single: "1个(55g)" },
+            { name: "无蔗糖希腊/厚酸奶", dual: "340g", single: "170g" },
+            { name: "蒸熟紫薯(去皮净重)", dual: "260g", single: "130g" },
+            { name: "新鲜草莓(洗净去蒂)", dual: "240g", single: "120g" },
+            { name: "原味核桃仁(碎)", dual: "12g", single: "6g" }
+          ],
+          steps: [
+            "【主食+蛋】紫薯切块与鸡蛋一同上锅蒸/煮10分钟（紫薯也可前晚蒸好冷藏）。",
+            "【奶+果】熟紫薯压成泥铺碗底，倒上浓稠无糖酸奶，摆上切半的新鲜草莓和核桃碎。",
+            "【蛋】白煮蛋剥壳切半撒少许黑胡椒海盐，颜值与营养双在线。"
+          ],
+          tip: "紫薯富含花青素和慢消化淀粉，压成泥拌入无糖酸奶，口感像吃紫薯冰淇淋一样治愈。"
         },
         {
           id: "bf_3",
-          singleKcal: 385,
-          macros: { c: 48, p: 24, f: 11 },
-          tip: "甜糯玉米升糖指数低、耐咀嚼，搭配江苏本地脆甜翠冠梨/皇冠梨和无糖高蛋白酸奶，清润去燥。",
-          dishes: [
-            {
-              name: "蒸甜糯玉米水煮蛋 + 酸奶雪梨腰果",
-              flavor: "清润爽口",
-              singleKcal: 385,
-              macros: { c: 48, p: 24, f: 11 },
-              ingredients: [
-                { name: "鸡蛋(水煮蛋)", dual: "2个(约110g)", single: "1个(55g)" },
-                { name: "无蔗糖原味酸奶(低脂)", dual: "360g", single: "180g" },
-                { name: "甜糯玉米棒(可食部分)", dual: "260g", single: "130g" },
-                { name: "皇冠梨/翠冠梨(去核)", dual: "200g", single: "100g" },
-                { name: "原味熟腰果", dual: "14g(约7颗)", single: "7g(约3.5颗)" }
-              ],
-              steps: [
-                "【蛋+主食】玉米切段与鸡蛋一同冷水下锅煮10分钟，捞出鸡蛋过凉水更易剥壳。",
-                "【奶+坚果】无糖酸奶倒入碗中，撒上原味熟腰果增加酥脆口感。",
-                "【果】梨子洗净去核切块（皮很有营养可连皮吃），8分钟内轻松搞定两人份早餐。"
-              ]
-            }
-          ]
+          name: "全麦饼卷嫩煎蛋生菜 + 无糖豆浆黑芝麻",
+          flavor: "手抓卷饼风",
+          singleKcal: 395,
+          macros: { c: 50, p: 24, f: 11 },
+          ingredients: [
+            { name: "鸡蛋(无油荷包蛋)", dual: "2个(约110g)", single: "1个(55g)" },
+            { name: "无糖纯豆浆", dual: "600ml", single: "300ml" },
+            { name: "全麦墨西哥卷饼皮", dual: "130g(2张)", single: "65g(1张)" },
+            { name: "罗马生菜+大番茄片", dual: "生菜100g/番茄120g", single: "减半" },
+            { name: "熟黑芝麻/白芝麻酱", dual: "10g", single: "5g" }
+          ],
+          steps: [
+            "【蛋+主食】不粘锅无需放油，直接打入鸡蛋小火焖煎至凝固，出锅前把全麦饼皮盖在锅里烘热15秒。",
+            "【果蔬+坚果】饼皮抹薄薄一层纯芝麻酱（或撒黑芝麻），铺生菜、番茄片和煎蛋卷紧切半。",
+            "【奶】搭配一杯温热无糖纯豆浆，植物蛋白+动物蛋白双重吸收。"
+          ],
+          tip: "全麦卷饼皮免揉面、3分钟就能烙出微脆麦香！卷入煎蛋、生菜和番茄片，手抓着吃超方便。"
         },
         {
           id: "bf_4",
-          singleKcal: 390,
-          macros: { c: 49, p: 24, f: 11 },
-          tip: "铁棍山药健脾养胃，蒸熟后粉糯清甜；搭配无油水波蛋和热牛奶，非常适合肠胃偏弱的女生。",
-          dishes: [
-            {
-              name: "蒸铁棍山药水波蛋 + 鲜奶苹果南瓜籽",
-              flavor: "养胃轻盈",
-              singleKcal: 390,
-              macros: { c: 49, p: 24, f: 11 },
-              ingredients: [
-                { name: "鸡蛋(水波蛋/煮蛋)", dual: "2个(约110g)", single: "1个(55g)" },
-                { name: "低脂纯牛奶", dual: "500ml", single: "250ml" },
-                { name: "铁棍山药(带皮生重)", dual: "320g", single: "160g" },
-                { name: "红富士苹果(去核)", dual: "200g", single: "100g" },
-                { name: "原味熟南瓜籽仁", dual: "12g", single: "6g" }
-              ],
-              steps: [
-                "【主食】铁棍山药带皮洗净切段，蒸锅上汽后蒸12分钟，撕去外皮即可食用。",
-                "【蛋】小奶锅烧水至冒小泡（微沸状态），打入鸡蛋小火焖煮4分钟捞出即成嫩滑水波蛋。",
-                "【奶+果+坚果】苹果切块，搭配温热纯牛奶和原味南瓜籽仁（富含锌和镁）。"
-              ]
-            }
-          ]
+          name: "蒸贝贝南瓜水煮蛋 + 温牛奶火龙果杏仁",
+          flavor: "板栗粉糯香",
+          singleKcal: 385,
+          macros: { c: 48, p: 24, f: 11 },
+          ingredients: [
+            { name: "鸡蛋(白煮蛋)", dual: "2个(约110g)", single: "1个(55g)" },
+            { name: "低脂纯牛奶", dual: "500ml", single: "250ml" },
+            { name: "贝贝小南瓜(去籽净重)", dual: "360g", single: "180g" },
+            { name: "红心/白心火龙果(去皮)", dual: "200g", single: "100g" },
+            { name: "原味大杏仁(巴旦木)", dual: "14g", single: "7g" }
+          ],
+          steps: [
+            "【主食+蛋】贝贝南瓜洗净切块去籽，蒸锅上汽后蒸12分钟（微波炉高火叮5分钟更快）；同步煮好水煮蛋。",
+            "【果】火龙果切块装盘，提供丰富水溶性膳食纤维促进肠道蠕动。",
+            "【奶+坚果】热牛奶搭配原味巴旦木，简单干净零负担。"
+          ],
+          tip: "贝贝南瓜板栗般粉糯香甜，热量只有米饭的一半！搭配一杯温牛奶和白煮蛋，秋冬季节早餐首选。"
         },
         {
           id: "bf_5",
+          name: "蒸荔浦芋头条水蒸蛋 + 鲜奶红心柚腰果",
+          flavor: "绵密清香",
           singleKcal: 390,
-          macros: { c: 48, p: 25, f: 11 },
-          tip: "即食燕麦片免煮免洗，用热牛奶直接冲泡成浓稠麦片粥，搭配蒸蛋羹、猕猴桃和原味坚果仁，饱腹感超强。",
-          dishes: [
-            {
-              name: "热牛奶冲即食燕麦 + 嫩滑蒸蛋猕猴桃",
-              flavor: "懒人快手",
-              singleKcal: 390,
-              macros: { c: 48, p: 25, f: 11 },
-              ingredients: [
-                { name: "鸡蛋(快手水蒸蛋)", dual: "2个(约110g)", single: "1个(55g)" },
-                { name: "低脂热牛奶(冲燕麦)", dual: "500ml", single: "250ml" },
-                { name: "纯即食燕麦片(干重)", dual: "80g", single: "40g" },
-                { name: "绿心/金果猕猴桃(去皮)", dual: "180g", single: "90g" },
-                { name: "原味榛子仁/开心果仁", dual: "12g", single: "6g" }
-              ],
-              steps: [
-                "【蛋】两个鸡蛋打散加1.5倍温水、少许盐搅匀撇去浮沫，盖保鲜膜扎孔上锅蒸7分钟，出锅滴2滴生抽。",
-                "【奶+主食】低脂牛奶微波炉加热1分钟，直接倒入装有即食燕麦片的碗中静置2分钟即变浓稠。",
-                "【果+坚果】猕猴桃对半切开用勺挖着吃，搭配6g原味坚果仁，高效开启元气早晨。"
-              ]
-            }
-          ]
+          macros: { c: 49, p: 24, f: 11 },
+          ingredients: [
+            { name: "鸡蛋(快手水蒸蛋)", dual: "2个(约110g)", single: "1个(55g)" },
+            { name: "低脂纯牛奶", dual: "500ml", single: "250ml" },
+            { name: "荔浦芋头(去皮生重)", dual: "280g", single: "140g" },
+            { name: "红心蜜柚(去皮果肉)", dual: "220g", single: "110g" },
+            { name: "原味熟腰果仁", dual: "12g", single: "6g" }
+          ],
+          steps: [
+            "【主食+蛋】荔浦芋头切手指粗条摆盘，鸡蛋打散加1.5倍温水搅匀，两者一起上锅蒸10分钟。",
+            "【调味】蒸蛋出锅滴2滴生抽和香葱碎，芋头条可直接吃原味清香。",
+            "【奶+果+坚果】剥好清甜红心柚子肉，配纯牛奶和熟腰果仁。"
+          ],
+          tip: "荔浦芋头切条蒸熟后绵密清香，几乎不含脂肪，饱腹感极强；搭配水蒸蛋和西柚，清爽解腻。"
         },
         {
           id: "bf_6",
-          singleKcal: 385,
-          macros: { c: 49, p: 24, f: 10 },
-          tip: "全麦吐司夹水煮蛋就是最干净的三明治！配无糖豆浆和蓝莓，植物蛋白与动物蛋白双拼，减脂期掉秤超稳。",
-          dishes: [
-            {
-              name: "全麦吐司水煮蛋 + 无糖豆浆蓝莓坚果",
-              flavor: "清爽低卡",
-              singleKcal: 385,
-              macros: { c: 49, p: 24, f: 10 },
-              ingredients: [
-                { name: "鸡蛋(白煮蛋)", dual: "2个(约110g)", single: "1个(55g)" },
-                { name: "无糖纯豆浆(盒装/自制)", dual: "600ml", single: "300ml" },
-                { name: "全麦切片吐司(无油糖)", dual: "140g(约4片)", single: "70g(约2片)" },
-                { name: "新鲜蓝莓(洗净)", dual: "160g", single: "80g" },
-                { name: "原味扁桃仁/核桃仁", dual: "12g", single: "6g" }
-              ],
-              steps: [
-                "【蛋】鸡蛋冷水下锅煮8分钟捞出剥壳，切片夹入全麦吐司中（可撒少许黑胡椒海盐提味）。",
-                "【奶】无糖豆浆倒入杯中温热饮用，补充大豆异黄酮与优质植物蛋白。",
-                "【果+坚果】蓝莓冲洗沥干，搭配原味坚果仁，零油烟5分钟搞定。"
-              ]
-            }
-          ]
+          name: "无油蛋奶煎全麦法式吐司 + 蓝莓夏威夷果",
+          flavor: "法式早午餐",
+          singleKcal: 390,
+          macros: { c: 48, p: 25, f: 11 },
+          ingredients: [
+            { name: "鸡蛋(蛋奶液)", dual: "2个(约110g)", single: "1个(55g)" },
+            { name: "低脂纯牛奶(一半浸吐司)", dual: "500ml", single: "250ml" },
+            { name: "全麦厚切片吐司(无油糖)", dual: "140g(约3片)", single: "70g(约1.5片)" },
+            { name: "新鲜蓝莓+圣女果", dual: "180g", single: "90g" },
+            { name: "原味夏威夷果/碧根果仁", dual: "10g", single: "5g" }
+          ],
+          steps: [
+            "【浸吐司】2个鸡蛋打散，倒入100ml低脂牛奶搅匀；全麦吐司切三角块双面吸饱蛋奶液。",
+            "【无油煎】不粘锅小火预热，放入吸饱蛋液的吐司每面慢煎2分钟至金黄蓬松。",
+            "【饮品+果】剩余400ml牛奶直接饮用，搭配蓝莓圣女果和原味坚果仁。"
+          ],
+          tip: "把全麦吐司撕块浸入蛋奶液中，平底锅无油煎成“低卡法式厚吐司”，外软内嫩、奶香扑鼻！"
         }
       ],
 
       lunch: [
         {
           id: "lu_1",
+          name: "川香宫保鸡丁炒西葫芦 + 二米杂粮饭",
+          flavor: "糊辣荔枝口",
           singleKcal: 520,
           macros: { c: 65, p: 33, f: 14 },
-          tip: "将高蛋白里脊、豆香百叶与双色时蔬合炒成一道硬菜！只洗一次锅，80g生米刚好撑起午餐50%碳水供能比。",
-          dishes: [
-            {
-              name: "青椒百叶炒里脊丝 + 二米杂粮饭",
-              flavor: "一道荤素合炒",
-              singleKcal: 520,
-              macros: { c: 65, p: 33, f: 14 },
-              ingredients: [
-                { name: "猪里脊肉(切丝)", dual: "170g", single: "85g" },
-                { name: "江苏薄百叶(切丝)", dual: "120g", single: "60g" },
-                { name: "薄皮青椒+胡萝卜丝", dual: "240g", single: "120g" },
-                { name: "大米+糙米(生重)", dual: "160g", single: "80g" },
-                { name: "食用油", dual: "12g", single: "6g" },
-                { name: "生抽、蚝油、郫县豆瓣酱", dual: "生抽12g/蚝油6g/豆瓣5g", single: "减半" }
-              ],
-              steps: [
-                "电饭煲提前蒸好二米饭；猪里脊切丝加5g生抽、少许白胡椒抓匀；百叶丝沸水焯烫30秒捞出。",
-                "不粘锅放6g油滑炒肉丝至变色盛出；留底油加6g油，小火爆香蒜片与5g豆瓣酱。",
-                "下青椒丝、胡萝卜丝和百叶丝大火翻炒45秒，倒回肉丝，淋入剩余生抽和蚝油翻匀出锅。"
-              ]
-            }
-          ]
+          ingredients: [
+            { name: "新鲜鸡胸肉(切丁)", dual: "200g", single: "100g" },
+            { name: "嫩西葫芦丁+胡萝卜丁", dual: "300g", single: "150g" },
+            { name: "熟烤花生米(去红衣)", dual: "12g", single: "6g" },
+            { name: "大米+糙米(生重)", dual: "160g", single: "80g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "生抽、香醋、零卡代糖、干辣椒", dual: "生抽12g/醋12g/代糖3g", single: "减半" }
+          ],
+          steps: [
+            "鸡胸肉切丁加5g生抽、少许白胡椒抓匀；碗中提前调好宫保汁（剩余生抽、香醋、代糖、2勺水与少许淀粉）。",
+            "不粘锅放10g油爆香干辣椒段和葱段，下鸡丁大火滑炒变白，倒入西葫芦丁和胡萝卜丁快炒1分钟。",
+            "淋入宫保汁大火翻炒至浓稠裹匀，关火撒入烤花生米颠匀出锅。"
+          ],
+          tip: "用零卡代糖调出经典宫保糊辣荔枝口，加入爽脆西葫芦丁扩充体积，仅用12g花生米点睛，控脂又解馋。"
         },
         {
           id: "lu_2",
-          singleKcal: 515,
-          macros: { c: 64, p: 33, f: 14 },
-          tip: "去皮鸡腿肉多汁嫩滑，直接搭配高纤西蓝花和香菇同炒成一盘，省去另炒素菜的麻烦，香辣微焦超级下饭！",
-          dishes: [
-            {
-              name: "苏北辣子鸡腿丁炒西蓝花 + 杂粮饭",
-              flavor: "香辣一锅出",
-              singleKcal: 515,
-              macros: { c: 64, p: 33, f: 14 },
-              ingredients: [
-                { name: "去骨去皮鸡腿肉(切丁)", dual: "220g", single: "110g" },
-                { name: "西蓝花小朵+鲜香菇片", dual: "300g", single: "150g" },
-                { name: "青线椒段、小米辣、蒜瓣", dual: "青椒80g/辣8g/蒜12g", single: "减半" },
-                { name: "大米+燕麦米(生重)", dual: "155g", single: "77.5g" },
-                { name: "食用油", dual: "10g", single: "5g" },
-                { name: "生抽、料酒、白芝麻", dual: "生抽12g/料酒8g/芝麻3g", single: "减半" }
-              ],
-              steps: [
-                "鸡腿肉切丁加料酒、6g生抽抓腌10分钟；西蓝花与香菇片沸水焯烫1分钟捞出沥干。",
-                "不粘锅放10g油倒入鸡腿丁中小火煎3分钟至表面微黄焦香，拨到一边下蒜瓣和小米辣炒香。",
-                "倒入焯好的西蓝花、香菇和青线椒，淋剩余生抽大火翻炒40秒，撒白芝麻出锅配杂粮饭。"
-              ]
-            }
-          ]
+          name: "黑椒口蘑彩椒爆炒牛肉粒 + 藜麦杂粮饭",
+          flavor: "西式黑椒浓香",
+          singleKcal: 520,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "牛里脊/菲力(切2cm方粒)", dual: "200g", single: "100g" },
+            { name: "鲜口蘑(切四瓣)+双色彩椒块", dual: "口蘑180g/彩椒140g", single: "口蘑90g/彩椒70g" },
+            { name: "紫洋葱块、大蒜片", dual: "洋葱60g/蒜12g", single: "减半" },
+            { name: "大米+藜麦(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "12g", single: "6g" },
+            { name: "生抽、蚝油、现磨黑胡椒碎", dual: "生抽10g/蚝油8g/黑椒2g", single: "减半" }
+          ],
+          steps: [
+            "牛肉粒加5g生抽、1g黑胡椒碎、少许淀粉抓匀腌制10分钟；口蘑洗净切块。",
+            "不粘锅放6g油烧至微冒烟，下牛肉粒中大火煎炒45秒至四面微焦盛出。",
+            "原锅补6g油下蒜片和口蘑煎出水分焦香，倒入彩椒和洋葱块翻炒30秒，倒回牛肉粒加剩余调料颠匀出锅。"
+          ],
+          tip: "西餐厅级别的黑椒口蘑牛肉粒，加入彩椒和洋葱同炒成一道高颜值快手菜，口蘑爆汁鲜美。"
         },
         {
           id: "lu_3",
-          singleKcal: 525,
-          macros: { c: 66, p: 33, f: 14 },
-          tip: "蒜苗青椒爆炒瘦牛肉，再混入清脆的洪泽湖莲藕丁一起出锅！脆嫩藕丁自带微甜口感，一菜双吃超省事。",
-          dishes: [
-            {
-              name: "蒜苗藕丁爆炒黄牛肉 + 小米杂粮饭",
-              flavor: "咸鲜微辣脆爽",
-              singleKcal: 525,
-              macros: { c: 66, p: 33, f: 14 },
-              ingredients: [
-                { name: "牛里脊/黄瓜条(瘦牛肉)", dual: "200g", single: "100g" },
-                { name: "鲜莲藕丁+嫩蒜苗段", dual: "藕180g/蒜苗140g", single: "藕90g/蒜苗70g" },
-                { name: "青椒粒、小米辣", dual: "青椒80g/辣6g", single: "青椒40g/辣3g" },
-                { name: "大米+小米(生重)", dual: "145g", single: "72.5g" },
-                { name: "食用油", dual: "12g", single: "6g" },
-                { name: "生抽、蚝油、玉米淀粉", dual: "生抽10g/蚝油6g/淀粉4g", single: "减半" }
-              ],
-              steps: [
-                "牛肉逆纹切薄片加生抽、淀粉和1勺水抓匀封3g油；藕丁沸水焯烫45秒捞出过凉。",
-                "不粘锅放9g油烧热，下牛肉片大火滑炒20秒至八分熟盛出。",
-                "下蒜苗白、青椒、小米辣炒香，倒入藕丁和蒜苗叶大火炒30秒，倒回牛肉和蚝油颠匀出锅。"
-              ]
-            }
-          ]
+          name: "泰式酸辣打抛鸡肉碎炒豇豆 + 黑米饭",
+          flavor: "泰式九层塔鲜辣",
+          singleKcal: 515,
+          macros: { c: 64, p: 33, f: 14 },
+          ingredients: [
+            { name: "去皮鸡腿肉/鸡胸肉(剁碎)", dual: "210g", single: "105g" },
+            { name: "嫩豇豆粒+圣女果(切半)", dual: "豇豆180g/圣女果100g", single: "豇豆90g/圣女果50g" },
+            { name: "九层塔叶(或青椒碎)、蒜末、小米辣", dual: "九层塔20g/蒜12g/辣8g", single: "减半" },
+            { name: "大米+黑米(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "11g", single: "5.5g" },
+            { name: "生抽、鱼露(或蚝油)、青柠汁", dual: "生抽10g/鱼露6g/青柠半颗", single: "减半" }
+          ],
+          steps: [
+            "鸡肉剁成粗粒肉末（比机器绞的更有嚼劲）；豇豆切小粒沸水焯1分钟捞出。",
+            "不粘锅放11g油爆香蒜末和小米辣，倒入鸡肉碎大火炒散至微焦出香。",
+            "下豇豆粒和圣女果炒出汁水，淋生抽和鱼露翻匀，关火撒入九层塔叶并挤入青柠汁拌匀。"
+          ],
+          tip: "不用油炸、少油快炒九层塔与鸡肉末，酸辣开胃，是名副其实的米饭杀手。"
         },
         {
           id: "lu_4",
-          singleKcal: 515,
-          macros: { c: 65, p: 32, f: 14 },
-          tip: "江苏沿海特色河虾仁！把鲜虾仁、莴笋丁和玉米粒同炒成一盘，清甜弹牙不油腻，配杂粮饭10分钟上桌。",
-          dishes: [
-            {
-              name: "莴笋胡萝卜炒鲜河虾仁 + 黑米饭",
-              flavor: "江海清鲜",
-              singleKcal: 515,
-              macros: { c: 65, p: 32, f: 14 },
-              ingredients: [
-                { name: "鲜剥河虾仁/青虾仁", dual: "240g", single: "120g" },
-                { name: "去皮莴笋丁+胡萝卜丁", dual: "莴笋220g/胡萝卜80g", single: "莴笋110g/胡萝卜40g" },
-                { name: "青椒丁、姜丝", dual: "青椒60g/姜8g", single: "青椒30g/姜4g" },
-                { name: "大米+黑米(生重)", dual: "160g", single: "80g" },
-                { name: "食用油", dual: "14g", single: "7g" },
-                { name: "料酒、食盐、白胡椒粉", dual: "料酒8g/盐2g/胡椒少许", single: "减半" }
-              ],
-              steps: [
-                "虾仁挑虾线加料酒、白胡椒和0.5g盐抓腌5分钟；莴笋丁与胡萝卜丁沸水焯烫30秒。",
-                "不粘锅放14g油爆香姜丝，倒入虾仁大火滑炒至卷曲变红。",
-                "倒入莴笋丁、胡萝卜丁、青椒丁和1.5g盐，快速翻炒40秒出锅配黑米饭。"
-              ]
-            }
-          ]
+          name: "韩式辣白菜嫩豆腐焖瘦牛肉 + 杂粮饭",
+          flavor: "韩式酸辣暖锅",
+          singleKcal: 525,
+          macros: { c: 66, p: 33, f: 14 },
+          ingredients: [
+            { name: "瘦牛肉片(牛里脊/吊龙)", dual: "180g", single: "90g" },
+            { name: "北豆腐/老豆腐(切厚片)", dual: "160g", single: "80g" },
+            { name: "韩式辣白菜+金针菇+西葫芦片", dual: "泡菜120g/金针菇100g/西葫芦120g", single: "减半" },
+            { name: "大米+燕麦米(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "11g", single: "5.5g" },
+            { name: "韩式辣酱、生抽、蒜末、葱花", dual: "辣酱10g/生抽8g/蒜10g", single: "减半" }
+          ],
+          steps: [
+            "不粘深锅放11g油爆香蒜末，倒入切段的韩式辣白菜和韩式辣酱炒出红油香味。",
+            "冲入1.5碗清水煮沸，整齐码入豆腐片、金针菇和西葫芦片，加生抽中火煮4分钟。",
+            "表面铺入瘦牛肉片烫煮45秒至变色熟透，撒葱花连锅端上桌配杂粮饭。"
+          ],
+          tip: "辣白菜本身自带酸辣咸鲜，几乎不用额外重油重盐，一锅炖出大满足。"
         },
         {
           id: "lu_5",
+          name: "家常香菇青椒土豆黄焖鸡腿块 + 小碗饭",
+          flavor: "浓汁酱香下饭",
           singleKcal: 520,
           macros: { c: 65, p: 33, f: 14 },
-          tip: "江苏经典“茭白毛豆烧鸡丁”升级版！额外加入一抓绿叶小青菜同焖，一道菜同时集齐肉、豆、菌蔬与绿叶菜。",
-          dishes: [
-            {
-              name: "茭白鲜毛豆青菜烧鸡丁 + 藜麦饭",
-              flavor: "咸鲜微甜",
-              singleKcal: 520,
-              macros: { c: 65, p: 33, f: 14 },
-              ingredients: [
-                { name: "新鲜鸡胸肉(切丁)", dual: "210g", single: "105g" },
-                { name: "嫩茭白丁+去壳鲜毛豆", dual: "茭白180g/毛豆80g", single: "茭白90g/毛豆40g" },
-                { name: "上海青/小油菜(切段)", dual: "160g", single: "80g" },
-                { name: "大米+藜麦(生重)", dual: "150g", single: "75g" },
-                { name: "食用油", dual: "12g", single: "6g" },
-                { name: "生抽、老抽、蚝油、蒜片", dual: "生抽10g/老抽2g/蚝油6g", single: "减半" }
-              ],
-              steps: [
-                "鸡胸肉切丁加5g生抽和少许淀粉抓匀；毛豆米和茭白丁沸水焯烫2分钟至毛豆断生。",
-                "不粘锅放12g油滑炒鸡丁至变白，下蒜片炒香，倒入茭白丁和毛豆米翻炒。",
-                "淋入剩余生抽、老抽、蚝油和半碗水焖煮1分钟，最后下上海青大火翻炒25秒断生即可。"
-              ]
-            }
-          ]
+          ingredients: [
+            { name: "去皮鸡腿肉(斩小块)", dual: "220g", single: "110g" },
+            { name: "黄心土豆块+鲜香菇块", dual: "土豆180g/香菇120g", single: "土豆90g/香菇60g" },
+            { name: "薄皮青椒块、姜片、八角1颗", dual: "青椒100g/姜10g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "125g", single: "62.5g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "黄豆酱、生抽、老抽、蚝油", dual: "黄豆酱8g/生抽10g/老抽3g/蚝油6g", single: "减半" }
+          ],
+          steps: [
+            "鸡腿肉切块冷水下锅加姜片焯去血沫捞出洗净；土豆和香菇切滚刀块。",
+            "不粘锅放10g油下鸡块煸炒至表面微黄，加黄豆酱、生抽、老抽、蚝油和八角炒出酱香。",
+            "倒入土豆块、香菇块和1碗热水，盖盖中小火焖8分钟，最后放青椒块大火收浓汤汁即可。"
+          ],
+          tip: "选用去皮琵琶腿肉，搭配香菇、青椒和土豆块焖煮收汁，土豆替代部分米饭超顶饱。"
         },
         {
           id: "lu_6",
+          name: "低脂奶香黄金咖喱鸡胸花菜 + 杂粮饭",
+          flavor: "日式醇香咖喱",
           singleKcal: 520,
-          macros: { c: 65, p: 33, f: 14 },
-          tip: "苏北家常“茨菰烧肉”的减脂版！用精瘦猪里脊片代替五花肉，茨菰粉糯吸满酱汁，加一把油麦菜叶垫底，一锅全齐。",
-          dishes: [
-            {
-              name: "茨菰青菜焖瘦肉片 + 二米杂粮饭",
-              flavor: "苏式酱香",
-              singleKcal: 520,
-              macros: { c: 65, p: 33, f: 14 },
-              ingredients: [
-                { name: "猪里脊肉(切薄片)", dual: "190g", single: "95g" },
-                { name: "去皮茨菰(切厚片)", dual: "180g", single: "90g" },
-                { name: "油麦菜/生菜(切段)", dual: "200g", single: "100g" },
-                { name: "大米+糙米(生重)", dual: "140g", single: "70g" },
-                { name: "食用油", dual: "12g", single: "6g" },
-                { name: "生抽、老抽、八角1颗、葱姜", dual: "生抽12g/老抽3g/盐1g", single: "减半" }
-              ],
-              steps: [
-                "茨菰去皮切片沸水焯烫1分钟去微涩；里脊肉切片加5g生抽和少许淀粉抓匀。",
-                "不粘锅放12g油爆香葱姜和八角，倒入茨菰片翻炒，加生抽、老抽和1小碗热水焖煮3分钟。",
-                "转大火滑入里脊片划散煮1分钟至熟透，最后铺入油麦菜烫熟拌匀即可出锅。"
-              ]
-            }
-          ]
+          macros: { c: 65, p: 32, f: 14 },
+          ingredients: [
+            { name: "新鲜鸡胸肉(切块)", dual: "200g", single: "100g" },
+            { name: "散花菜/西蓝花+胡萝卜+洋葱", dual: "花菜160g/胡萝卜100g/洋葱60g", single: "减半" },
+            { name: "低脂纯牛奶(增香增稠)", dual: "150ml", single: "75ml" },
+            { name: "大米+小米(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "11g", single: "5.5g" },
+            { name: "纯咖喱粉(无油块)、生抽、淀粉", dual: "咖喱粉8g/生抽8g/淀粉4g", single: "减半" }
+          ],
+          steps: [
+            "鸡胸肉切块加少许盐和淀粉抓匀；花菜掰小朵沸水焯1分钟，胡萝卜和洋葱切小块。",
+            "不粘锅放11g油炒香洋葱和胡萝卜，下鸡块炒至变白，撒入纯咖喱粉小火炒出香气。",
+            "倒入1碗清水煮3分钟，放入花菜和150ml低脂牛奶小火煮至汤汁自然浓稠，浇在杂粮饭上。"
+          ],
+          tip: "用纯咖喱粉+低脂牛奶代替高油市售咖喱块，热量直降一半，奶香浓郁丝滑。"
         },
         {
           id: "lu_7",
-          singleKcal: 525,
-          macros: { c: 66, p: 32, f: 14 },
-          tip: "盐城/连云港人超爱的鱿鱼炒韭菜苔！鱿鱼低脂高蛋白，和爽脆的韭菜苔、洋葱丝大火快炒，鲜香十足。",
-          dishes: [
-            {
-              name: "韭菜苔洋葱爆炒鲜鱿鱼花 + 杂粮饭",
-              flavor: "鲜香脆嫩",
-              singleKcal: 525,
-              macros: { c: 66, p: 32, f: 14 },
-              ingredients: [
-                { name: "鲜鱿鱼筒(洗净切花刀)", dual: "260g", single: "130g" },
-                { name: "嫩韭菜苔段+紫洋葱丝", dual: "韭苔200g/洋葱100g", single: "韭苔100g/洋葱50g" },
-                { name: "红椒丝、姜丝、蒜片", dual: "红椒40g/姜蒜15g", single: "减半" },
-                { name: "大米+燕麦米(生重)", dual: "160g", single: "80g" },
-                { name: "食用油", dual: "13g", single: "6.5g" },
-                { name: "生抽、蚝油、料酒", dual: "生抽10g/蚝油8g/料酒8g", single: "减半" }
-              ],
-              steps: [
-                "鱿鱼改花刀切块，沸水加料酒焯烫15秒刚打卷立刻捞出沥干（防止老韧不出水）。",
-                "不粘锅放13g油爆香姜蒜，倒入韭菜苔、洋葱丝和红椒丝大火快炒45秒至断生。",
-                "倒入鱿鱼花，沿锅边淋入生抽和蚝油，大火猛炒15秒颠匀出锅。"
-              ]
-            }
-          ]
+          name: "东北风味油豆角土豆焖猪里脊 + 杂粮饭",
+          flavor: "咸香软烂一锅焖",
+          singleKcal: 515,
+          macros: { c: 64, p: 33, f: 14 },
+          ingredients: [
+            { name: "猪里脊肉(切粗条)", dual: "190g", single: "95g" },
+            { name: "宽油豆角/四季豆+土豆块", dual: "豆角240g/土豆160g", single: "豆角120g/土豆80g" },
+            { name: "大蒜瓣(整粒拍扁)、葱花", dual: "蒜15g/葱10g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "130g", single: "65g" },
+            { name: "食用油", dual: "12g", single: "6g" },
+            { name: "东北大酱/黄豆酱、生抽、老抽", dual: "黄豆酱8g/生抽10g/老抽3g", single: "减半" }
+          ],
+          steps: [
+            "里脊切粗条加5g生抽抓匀；油豆角摘去老筋掰段，土豆切滚刀块。",
+            "不粘锅放12g油爆香葱蒜和黄豆酱，倒入油豆角和土豆块中火煸炒2分钟至豆角变翠绿。",
+            "加老抽、剩余生抽和没过食材一半的热水，盖盖中小火焖8分钟，最后放入里脊条煮2分钟收汁。"
+          ],
+          tip: "用猪里脊条代替五花肉，油豆角炖得软烂入味，一锅焖出东北家常烟火气。"
         },
         {
           id: "lu_8",
-          singleKcal: 515,
-          macros: { c: 64, p: 33, f: 14 },
-          tip: "用土豆丝替代部分米饭主食，与高蛋白牛里脊丝、青椒丝同炒！酸辣开胃的土豆丝裹着牛肉汁，一口就爱上。",
-          dishes: [
-            {
-              name: "镇江香醋青椒土豆丝炒牛肉 + 小碗米饭",
-              flavor: "酸辣开胃",
-              singleKcal: 515,
-              macros: { c: 64, p: 33, f: 14 },
-              ingredients: [
-                { name: "牛里脊肉(切细丝)", dual: "200g", single: "100g" },
-                { name: "黄心土豆(去皮切细丝)", dual: "220g", single: "110g" },
-                { name: "薄皮青椒丝、蒜末", dual: "青椒120g/蒜12g", single: "青椒60g/蒜6g" },
-                { name: "大米+黑米(生重)", dual: "120g", single: "60g" },
-                { name: "食用油", dual: "12g", single: "6g" },
-                { name: "镇江香醋、生抽、淀粉", dual: "醋15g/生抽10g/淀粉4g", single: "减半" }
-              ],
-              steps: [
-                "牛肉切丝加5g生抽、淀粉抓匀；土豆切丝洗净淀粉，沸水焯烫25秒捞出沥干。",
-                "不粘锅放6g油滑炒牛肉丝变色盛出；再放6g油爆香蒜末，倒入土豆丝和青椒丝大火翻炒。",
-                "倒回牛肉丝，烹入镇江香醋和剩余生抽，大火快炒20秒出锅，配小碗杂粮饭吃超满足。"
-              ]
-            }
-          ]
+          name: "港式芦笋嫩滑蛋炒大虾仁 + 二米杂粮饭",
+          flavor: "奶滑清鲜",
+          singleKcal: 525,
+          macros: { c: 66, p: 32, f: 14 },
+          ingredients: [
+            { name: "鲜剥大虾仁(开背)", dual: "180g", single: "90g" },
+            { name: "新鲜鸡蛋(打散加2勺水)", dual: "2个(约110g)", single: "1个(55g)" },
+            { name: "嫩芦笋丁/荷兰豆(切段)", dual: "240g", single: "120g" },
+            { name: "大米+黑米(生重)", dual: "160g", single: "80g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "食盐、白胡椒粉、水淀粉", dual: "盐2g/胡椒1g/淀粉4g", single: "减半" }
+          ],
+          steps: [
+            "虾仁用白胡椒和0.5g盐抓腌；芦笋切段沸水焯烫45秒捞出；鸡蛋加1.5g盐、水淀粉和2勺清水搅匀。",
+            "不粘锅放10g油将虾仁滑炒至变红卷曲，倒入芦笋丁翻匀，将虾仁和芦笋直接倒入蛋液碗中拌匀。",
+            "转中小火将混合蛋液倒回锅中，用铲子从边缘向中心轻推，蛋液八分凝固立即关火利用余温焖熟。"
+          ],
+          tip: "在滑蛋里混入焯熟的芦笋丁，一盘同时搞定海鲜、鸡蛋与绿蔬，嫩滑不油腻。"
         },
         {
           id: "lu_9",
+          name: "无水三汁时蔬焖去皮鸡腿块 + 杂粮饭",
+          flavor: "浓郁焖锅风",
           singleKcal: 520,
           macros: { c: 65, p: 33, f: 14 },
-          tip: "苏北家常“蒜苔炒肉丝”低脂改良版！选用最瘦的猪里脊肉，搭配翠绿脆甜的蒜苔和木耳，营养均衡一锅搞定。",
-          dishes: [
-            {
-              name: "木耳蒜苔炒猪里脊丝 + 二米杂粮饭",
-              flavor: "家常酱香",
-              singleKcal: 520,
-              macros: { c: 65, p: 33, f: 14 },
-              ingredients: [
-                { name: "猪里脊肉(切丝)", dual: "190g", single: "95g" },
-                { name: "嫩蒜苔(切段)+泡发黑木耳", dual: "蒜苔220g/木耳80g", single: "蒜苔110g/木耳40g" },
-                { name: "小米辣、姜丝", dual: "小米辣6g/姜8g", single: "减半" },
-                { name: "大米+糙米(生重)", dual: "160g", single: "80g" },
-                { name: "食用油", dual: "12g", single: "6g" },
-                { name: "生抽、蚝油、老抽(调色)", dual: "生抽10g/蚝油6g/老抽2g", single: "减半" }
-              ],
-              steps: [
-                "蒜苔切段和木耳一起沸水焯烫1分钟捞出（缩短炒制时间更省油）；里脊切丝加5g生抽抓匀。",
-                "不粘锅放6g油滑炒肉丝变色盛出；留锅放6g油爆香姜丝和小米辣。",
-                "倒入蒜苔段和木耳翻炒30秒，倒回肉丝，加剩余生抽、老抽和蚝油翻匀出锅。"
-              ]
-            }
-          ]
+          ingredients: [
+            { name: "去皮鸡腿肉(切块)", dual: "220g", single: "110g" },
+            { name: "娃娃菜+杏鲍菇+番茄块", dual: "娃娃菜160g/杏鲍菇100g/番茄100g", single: "减半" },
+            { name: "紫洋葱丝、大蒜瓣", dual: "洋葱60g/蒜15g", single: "减半" },
+            { name: "大米+燕麦米(生重)", dual: "160g", single: "80g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "番茄酱(无糖)、蚝油、黄豆酱、生抽", dual: "番茄酱10g/蚝油8g/黄豆酱6g/生抽6g", single: "减半" }
+          ],
+          steps: [
+            "鸡腿块加生抽和白胡椒抓腌10分钟；碗中调好三汁酱（番茄酱、蚝油、黄豆酱与少许淀粉水）。",
+            "平底深锅刷10g油，底部铺洋葱丝、蒜瓣、番茄块、娃娃菜和杏鲍菇，最上层码放鸡腿块。",
+            "盖紧锅盖中小火焖煮8分钟（蔬菜会出大量鲜汁），开盖淋入三汁酱翻拌均匀再焖2分钟即可。"
+          ],
+          tip: "不用一滴水，靠洋葱、番茄和娃娃菜自身水分把鸡肉焖熟，酱香浓郁超省事。"
         },
         {
           id: "lu_10",
+          name: "少油版木耳胡萝卜鱼香肉丝 + 二米杂粮饭",
+          flavor: "经典鱼香风味",
           singleKcal: 520,
           macros: { c: 65, p: 33, f: 14 },
-          tip: "番茄炖牛腩的快手减脂平替——番茄金针菇肥牛/瘦牛肉片！选用脂肪极低的吊龙或里脊片，酸甜浓汤拌杂粮饭绝了。",
-          dishes: [
-            {
-              name: "浓汤番茄金针菇滑牛肉片 + 杂粮饭",
-              flavor: "酸甜浓郁",
-              singleKcal: 520,
-              macros: { c: 65, p: 33, f: 14 },
-              ingredients: [
-                { name: "瘦牛肉片(里脊/吊龙)", dual: "200g", single: "100g" },
-                { name: "熟透大番茄(去皮切丁)", dual: "300g", single: "150g" },
-                { name: "金针菇+油麦菜叶", dual: "金针菇120g/油麦菜100g", single: "金针菇60g/油麦菜50g" },
-                { name: "大米+小米(生重)", dual: "155g", single: "77.5g" },
-                { name: "食用油", dual: "11g", single: "5.5g" },
-                { name: "生抽、蚝油、食盐、葱花", dual: "生抽10g/蚝油6g/盐1g", single: "减半" }
-              ],
-              steps: [
-                "牛肉切薄片加5g生抽、少许淀粉抓匀；番茄切丁，金针菇去根洗净。",
-                "不粘锅放11g油炒香葱花，倒入番茄丁加1g盐中小火炒出浓稠红汁，加1.5碗清水煮开。",
-                "放入金针菇煮2分钟，逐片下入牛肉片烫熟（约40秒），最后放油麦菜烫熟、加生抽蚝油调味出锅。"
-              ]
-            }
-          ]
+          ingredients: [
+            { name: "猪里脊肉(切细丝)", dual: "190g", single: "95g" },
+            { name: "胡萝卜丝+青椒丝+泡发木耳丝", dual: "胡萝卜120g/青椒100g/木耳80g", single: "减半" },
+            { name: "郫县豆瓣酱、蒜末、姜末", dual: "豆瓣6g/蒜12g/姜8g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "160g", single: "80g" },
+            { name: "食用油", dual: "12g", single: "6g" },
+            { name: "陈醋、生抽、零卡代糖、淀粉", dual: "醋15g/生抽10g/代糖4g/淀粉4g", single: "减半" }
+          ],
+          steps: [
+            "里脊丝加4g生抽和淀粉抓匀；调好鱼香汁（陈醋、剩余生抽、代糖、2勺水与少许淀粉）。",
+            "不粘锅放6g油滑炒肉丝变色盛出；再放6g油小火炒香豆瓣酱、姜蒜末，下胡萝卜、青椒和木耳丝大火翻炒。",
+            "倒回肉丝，淋入鱼香汁大火快速翻炒20秒至挂汁亮泽即出锅。"
+          ],
+          tip: "经典鱼香风味用零卡代糖代替白砂糖，酸甜咸辣微带蒜香，拌饭一绝。"
+        },
+        {
+          id: "lu_11",
+          name: "湘味小炒黄牛肉丝炒芹菜香干 + 杂粮饭",
+          flavor: "湘式香辣快炒",
+          singleKcal: 520,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "瘦黄牛肉(逆纹切细丝)", dual: "180g", single: "90g" },
+            { name: "五香豆干(切丝)+香芹段", dual: "豆干80g/香芹200g", single: "豆干40g/香芹100g" },
+            { name: "小米辣、泡椒、大蒜末", dual: "小米辣8g/泡椒10g/蒜12g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "11g", single: "5.5g" },
+            { name: "生抽、蚝油、淀粉", dual: "生抽10g/蚝油6g/淀粉4g", single: "减半" }
+          ],
+          steps: [
+            "牛肉丝加5g生抽和淀粉抓匀；香芹切段、豆干切细丝沸水焯烫30秒捞出。",
+            "不粘锅放11g油爆香蒜末、小米辣和泡椒，下牛肉丝大火滑炒25秒至八分熟。",
+            "倒入香芹段和豆干丝，淋剩余生抽和蚝油大火快炒30秒出锅。"
+          ],
+          tip: "香芹自带清香降压，搭配高蛋白黄牛肉和卤香豆干，一口辣香超唤醒味蕾。"
+        },
+        {
+          id: "lu_12",
+          name: "番茄鸡蛋金针菇滑肉片 + 二米杂粮饭",
+          flavor: "国民酸甜浓汤",
+          singleKcal: 520,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "猪里脊肉(切薄片)+鸡蛋1个", dual: "里脊160g+鸡蛋1个", single: "里脊80g+半个蛋" },
+            { name: "熟透大番茄(切丁)+金针菇", dual: "番茄280g/金针菇140g", single: "番茄140g/金针菇70g" },
+            { name: "小白菜/油麦菜(切段)", dual: "120g", single: "60g" },
+            { name: "大米+小米(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "生抽、番茄酱(无糖)、食盐、淀粉", dual: "生抽8g/番茄酱10g/盐1.5g/淀粉5g", single: "减半" }
+          ],
+          steps: [
+            "里脊片加4g生抽、半个蛋清和淀粉抓匀上浆；锅放5g油将打散的鸡蛋炒熟盛出。",
+            "原锅补5g油炒香葱花，下番茄丁和番茄酱炒出浓稠红汁，加1.5碗清水煮沸。",
+            "放入金针菇煮2分钟，逐片滑入里脊片煮1分钟至熟，最后下小白菜和炒蛋，加盐和剩余生抽调味出锅。"
+          ],
+          tip: "把番茄炒蛋与滑肉片合二为一，汤汁酸甜浓郁，浇在米饭上连汤都能喝光。"
+        },
+        {
+          id: "lu_13",
+          name: "酱爆鸡丁炒黄瓜胡萝卜丁 + 藜麦饭",
+          flavor: "京味甜面酱香",
+          singleKcal: 515,
+          macros: { c: 64, p: 33, f: 14 },
+          ingredients: [
+            { name: "新鲜鸡胸肉(切1.5cm丁)", dual: "210g", single: "105g" },
+            { name: "旱黄瓜丁+胡萝卜丁+洋葱丁", dual: "黄瓜180g/胡萝卜100g/洋葱60g", single: "减半" },
+            { name: "六月香甜面酱/黄豆酱", dual: "14g", single: "7g" },
+            { name: "大米+藜麦(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "11g", single: "5.5g" },
+            { name: "生抽、料酒、白胡椒、淀粉", dual: "生抽6g/料酒8g/淀粉4g", single: "减半" }
+          ],
+          steps: [
+            "鸡丁加料酒、白胡椒和淀粉抓匀；黄瓜去瓤切丁（防止炒出水），胡萝卜丁沸水焯30秒。",
+            "不粘锅放11g油滑炒鸡丁变白，拨至锅边下甜面酱小火炒出酱香。",
+            "倒入胡萝卜丁、洋葱丁和黄瓜丁，淋少许生抽大火快速翻炒40秒包裹酱汁出锅。"
+          ],
+          tip: "老北京经典酱爆鸡丁改良版！黄瓜去瓤后爽脆不出水，裹满醇厚甜面酱特别下饭。"
+        },
+        {
+          id: "lu_14",
+          name: "黑椒蒜香西兰花口蘑炒虾仁 + 杂粮饭",
+          flavor: "地中海轻食风",
+          singleKcal: 515,
+          macros: { c: 65, p: 32, f: 14 },
+          ingredients: [
+            { name: "鲜剥青虾仁(开背)", dual: "240g", single: "120g" },
+            { name: "西蓝花小朵+鲜口蘑片", dual: "西蓝花200g/口蘑140g", single: "西蓝花100g/口蘑70g" },
+            { name: "蒜末、小番茄(对半切)", dual: "蒜15g/小番茄80g", single: "减半" },
+            { name: "大米+燕麦米(生重)", dual: "160g", single: "80g" },
+            { name: "橄榄油/食用油", dual: "13g", single: "6.5g" },
+            { name: "海盐、现磨黑胡椒、蚝油", dual: "盐1.5g/黑椒2g/蚝油6g", single: "减半" }
+          ],
+          steps: [
+            "虾仁加黑胡椒和0.5g盐抓腌；西蓝花沸水焯烫1分钟捞出沥干，口蘑切片。",
+            "不粘锅放13g橄榄油爆香蒜末，下虾仁和口蘑煎炒至虾仁变红、口蘑微黄。",
+            "倒入西蓝花和小番茄，加蚝油、剩余盐和黑胡椒大火翻炒30秒即可出锅。"
+          ],
+          tip: "健身人群最爱的黄金搭配！橄榄油搭配大蒜和现磨黑胡椒，激发出海鲜与菌菇的极致鲜甜。"
+        },
+        {
+          id: "lu_15",
+          name: "酸菜粉丝炖瘦猪肉片 + 二米杂粮饭",
+          flavor: "东北酸爽开胃",
+          singleKcal: 520,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "猪里脊肉(切薄片)", dual: "190g", single: "95g" },
+            { name: "东北腌酸菜丝(洗净挤干)", dual: "240g", single: "120g" },
+            { name: "龙口绿豆粉丝(干重泡软)", dual: "40g", single: "20g" },
+            { name: "大米+糙米(生重)", dual: "135g", single: "67.5g" },
+            { name: "食用油", dual: "12g", single: "6g" },
+            { name: "生抽、白胡椒粉、葱花、八角1颗", dual: "生抽10g/胡椒1g", single: "减半" }
+          ],
+          steps: [
+            "酸菜丝清水淘洗两遍挤干水分；里脊切片加5g生抽和少许淀粉抓匀；粉丝温水泡软。",
+            "深锅放12g油爆香葱花和八角，倒入酸菜丝中火煸炒2分钟炒出酸香味，加2碗开水煮沸。",
+            "放入泡软的粉丝煮2分钟，逐片滑入里脊片煮1分钟至熟透，加生抽和白胡椒调味出锅。"
+          ],
+          tip: "酸菜几乎不含热量且富含乳酸菌风味，不用放肥肉片，用里脊薄片一样炖出清爽酸香。"
+        },
+        {
+          id: "lu_16",
+          name: "豉汁蒸排骨粒(去肥)配芋头南瓜 + 杂粮饭",
+          flavor: "广式茶点一锅蒸",
+          singleKcal: 525,
+          macros: { c: 66, p: 32, f: 14 },
+          ingredients: [
+            { name: "精瘦猪小排(剔去肥油斩小块)", dual: "220g", single: "110g" },
+            { name: "荔浦芋头块+贝贝南瓜块", dual: "芋头120g/南瓜140g", single: "芋头60g/南瓜70g" },
+            { name: "豆豉(切碎)、蒜末、小米辣", dual: "豆豉8g/蒜12g/辣4g", single: "减半" },
+            { name: "大米+黑米(生重)", dual: "125g", single: "62.5g" },
+            { name: "食用油", dual: "8g", single: "4g" },
+            { name: "生抽、蚝油、玉米淀粉", dual: "生抽10g/蚝油6g/淀粉6g", single: "减半" }
+          ],
+          steps: [
+            "小排冷水浸泡20分钟去血水后沥干，加入豆豉碎、蒜末、生抽、蚝油、8g油和淀粉抓匀腌15分钟。",
+            "深盘底部铺芋头块和南瓜块，表面平铺腌好的排骨粒。",
+            "蒸锅上汽后大火蒸18分钟（可与电饭煲蒸架同步蒸），出锅撒葱花即可。"
+          ],
+          tip: "芋头和南瓜吸满了豉汁排骨的肉香，同时替代部分白米饭，一笼蒸出广式早茶高级感。"
+        },
+        {
+          id: "lu_17",
+          name: "青笋木耳滑炒鸡胸片 + 藜麦杂粮饭",
+          flavor: "翠绿爽脆小炒",
+          singleKcal: 515,
+          macros: { c: 64, p: 33, f: 14 },
+          ingredients: [
+            { name: "新鲜鸡胸肉(切薄片)", dual: "210g", single: "105g" },
+            { name: "去皮莴笋片+泡发黑木耳", dual: "莴笋240g/木耳80g", single: "莴笋120g/木耳40g" },
+            { name: "胡萝卜菱形片、蒜片", dual: "胡萝卜60g/蒜10g", single: "减半" },
+            { name: "大米+藜麦(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "11g", single: "5.5g" },
+            { name: "生抽、蚝油、白胡椒、淀粉", dual: "生抽8g/蚝油8g/淀粉4g", single: "减半" }
+          ],
+          steps: [
+            "鸡胸肉逆纹切片加4g生抽、白胡椒和淀粉抓匀；莴笋切片、黑木耳和胡萝卜片沸水焯30秒。",
+            "不粘锅放11g油爆香蒜片，下鸡片滑炒至变白。",
+            "倒入莴笋片、木耳和胡萝卜片，淋剩余生抽和蚝油大火快炒35秒出锅。"
+          ],
+          tip: "莴笋片翠绿脆爽，与滑嫩的鸡胸片口感形成绝妙反差，8分钟快手出锅。"
+        },
+        {
+          id: "lu_18",
+          name: "肉末茄子豆角一锅少油煲 + 杂粮饭",
+          flavor: "鱼香酱烧风味",
+          singleKcal: 520,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "瘦猪里脊肉末", dual: "180g", single: "90g" },
+            { name: "紫皮长茄条+嫩豇豆段", dual: "茄子220g/豇豆140g", single: "茄子110g/豇豆70g" },
+            { name: "蒜末、姜末、小米辣", dual: "蒜15g/姜8g/辣5g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "12g", single: "6g" },
+            { name: "生抽、蚝油、豆瓣酱、水淀粉", dual: "生抽10g/蚝油6g/豆瓣5g/淀粉4g", single: "减半" }
+          ],
+          steps: [
+            "茄子切条加少许盐抓腌5分钟挤出黑水（防吸油秘诀！）；豇豆切段沸水焯1分钟捞出。",
+            "不粘锅放12g油炒散肉末变色，加豆瓣酱和姜蒜末炒出红油。",
+            "倒入挤干水的茄子条和豇豆段中火翻炒2分钟至茄子软糯，加生抽、蚝油和半碗水焖1分钟勾薄芡出锅。"
+          ],
+          tip: "茄子提前用盐刹水挤干，不用过油炸也能做到软糯入味，吸油量减少80%！"
+        },
+        {
+          id: "lu_19",
+          name: "照烧鸡腿排配焯水西蓝花胡萝卜 + 杂粮饭",
+          flavor: "日式甜咸照烧",
+          singleKcal: 525,
+          macros: { c: 66, p: 33, f: 14 },
+          ingredients: [
+            { name: "去骨去皮整块鸡腿肉", dual: "220g", single: "110g" },
+            { name: "西蓝花小朵+胡萝卜片+香菇", dual: "西蓝花180g/胡萝卜80g/香菇80g", single: "减半" },
+            { name: "熟白芝麻", dual: "3g", single: "1.5g" },
+            { name: "大米+燕麦米(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "8g", single: "4g" },
+            { name: "生抽、料酒、蚝油、零卡代糖", dual: "生抽12g/料酒10g/蚝油6g/代糖4g", single: "减半" }
+          ],
+          steps: [
+            "鸡腿肉用刀背拍松加白胡椒抓匀；碗中调好照烧汁（生抽、料酒、蚝油、代糖和3勺清水）。",
+            "不粘锅放8g油，鸡皮朝下（已去皮则平滑面朝下）中小火煎3分钟至金黄，翻面再煎2分钟。",
+            "倒入照烧汁和提前焯熟的西蓝花、胡萝卜、香菇一起咕嘟收浓汤汁，鸡排切条撒芝麻装盘。"
+          ],
+          tip: "一锅同时煎鸡排并让时蔬蘸满照烧汁，不用额外开锅炒菜，颜值堪比日式便当。"
+        },
+        {
+          id: "lu_20",
+          name: "沙茶牛肉片炒芥蓝/菜心 + 二米杂粮饭",
+          flavor: "潮汕沙茶鲜香",
+          singleKcal: 520,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "牛里脊/嫩肩肉(切薄片)", dual: "190g", single: "95g" },
+            { name: "广东菜心/芥蓝(切段)", dual: "280g", single: "140g" },
+            { name: "红椒丝、蒜末", dual: "红椒30g/蒜12g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "潮汕沙茶酱、生抽、淀粉", dual: "沙茶酱12g/生抽8g/淀粉4g", single: "减半" }
+          ],
+          steps: [
+            "牛肉片加4g生抽、淀粉和1勺水抓匀；菜心洗净切段沸水焯烫30秒捞出沥干。",
+            "不粘锅放10g油爆香蒜末，下沙茶酱小火炒香，倒入牛肉片大火滑炒25秒至变色。",
+            "倒入焯好的菜心段和红椒丝，淋剩余生抽大火翻炒20秒裹匀沙茶酱即可出锅。"
+          ],
+          tip: "潮汕经典沙茶牛肉炒菜心！只需一勺沙茶酱就能撑起整道菜的复合鲜香。"
+        },
+        {
+          id: "lu_21",
+          name: "蒜苔木耳炒瘦肉丝 + 黑米杂粮饭",
+          flavor: "家常脆嫩小炒",
+          singleKcal: 520,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "猪里脊肉(切丝)", dual: "190g", single: "95g" },
+            { name: "嫩蒜苔段+泡发黑木耳", dual: "蒜苔220g/木耳80g", single: "蒜苔110g/木耳40g" },
+            { name: "小米辣、姜丝", dual: "小米辣6g/姜8g", single: "减半" },
+            { name: "大米+黑米(生重)", dual: "160g", single: "80g" },
+            { name: "食用油", dual: "12g", single: "6g" },
+            { name: "生抽、蚝油、老抽(调色)", dual: "生抽10g/蚝油6g/老抽2g", single: "减半" }
+          ],
+          steps: [
+            "蒜苔切段和木耳一起沸水焯烫1分钟捞出；里脊切丝加5g生抽抓匀。",
+            "不粘锅放6g油滑炒肉丝变色盛出；留锅放6g油爆香姜丝和小米辣。",
+            "倒入蒜苔段和木耳翻炒30秒，倒回肉丝，加剩余生抽、老抽和蚝油翻匀出锅。"
+          ],
+          tip: "蒜苔提前焯水1分钟再炒，既能锁住翠绿颜色又能大幅减少炒菜用油。"
+        },
+        {
+          id: "lu_22",
+          name: "孜然洋葱青椒炒羊肉片 + 杂粮饭",
+          flavor: "西北烧烤风味",
+          singleKcal: 525,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "瘦羊腿肉/羊里脊(切薄片)", dual: "190g", single: "95g" },
+            { name: "紫洋葱丝+薄皮青椒丝+香菜段", dual: "洋葱140g/青椒120g/香菜20g", single: "减半" },
+            { name: "孜然粒/孜然粉、辣椒面、白芝麻", dual: "孜然3g/辣椒面2g/芝麻2g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "生抽、料酒、淀粉", dual: "生抽10g/料酒8g/淀粉4g", single: "减半" }
+          ],
+          steps: [
+            "瘦羊肉片加料酒、5g生抽、1g孜然粉和淀粉抓匀腌10分钟。",
+            "不粘锅放10g油大火滑炒羊肉片30秒至变色，倒入洋葱丝和青椒丝快炒40秒至断生。",
+            "撒入剩余孜然粒、辣椒面、白芝麻和生抽大火颠匀，关火撒香菜段出锅。"
+          ],
+          tip: "选纯瘦羊里脊或去脂羊腿肉，搭配孜然和洋葱大火爆炒，在家就能吃到无负担烧烤味。"
+        },
+        {
+          id: "lu_23",
+          name: "鲜虾仁豆腐抱蛋炒青菜 + 藜麦饭",
+          flavor: "嫩滑双蛋白一锅出",
+          singleKcal: 520,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "鲜剥虾仁+内酯豆腐", dual: "虾仁160g+豆腐150g", single: "虾仁80g+豆腐75g" },
+            { name: "新鲜鸡蛋(打散)", dual: "2个(约110g)", single: "1个(55g)" },
+            { name: "上海青/油麦菜(切碎段)", dual: "200g", single: "100g" },
+            { name: "大米+藜麦(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "生抽、蚝油、白胡椒粉", dual: "生抽10g/蚝油6g/胡椒1g", single: "减半" }
+          ],
+          steps: [
+            "内酯豆腐切小块铺入平底不粘锅中（放10g油小火煎1分钟定型），放上腌好的虾仁煎至变红。",
+            "均匀淋入打散的鸡蛋液，盖盖小火焖2分钟至蛋液凝固。",
+            "表面撒入青菜段，淋生抽和蚝油混合汁再焖40秒即可，嫩滑无比。"
+          ],
+          tip: "豆腐+鸡蛋+虾仁三重优质蛋白叠加，滑嫩鲜香，老人小孩和减脂党都爱吃。"
+        },
+        {
+          id: "lu_24",
+          name: "辣子鸡丁炒莲藕丁四季豆 + 二米杂粮饭",
+          flavor: "干香脆爽下饭",
+          singleKcal: 515,
+          macros: { c: 64, p: 33, f: 14 },
+          ingredients: [
+            { name: "去皮鸡腿肉(切小丁)", dual: "210g", single: "105g" },
+            { name: "鲜莲藕丁+四季豆段", dual: "莲藕160g/四季豆140g", single: "莲藕80g/四季豆70g" },
+            { name: "干辣椒段、花椒粒、蒜瓣", dual: "干辣椒8g/花椒2g/蒜12g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "150g", single: "75g" },
+            { name: "食用油", dual: "11g", single: "5.5g" },
+            { name: "生抽、蚝油、料酒、白芝麻", dual: "生抽10g/蚝油6g/料酒8g/芝麻2g", single: "减半" }
+          ],
+          steps: [
+            "鸡腿丁加料酒、5g生抽抓腌；莲藕丁和四季豆段沸水焯烫1.5分钟至熟透捞出。",
+            "不粘锅放11g油下鸡丁中小火煎炒3分钟至表皮微焦金黄，下干辣椒、花椒和蒜瓣炒香。",
+            "倒入莲藕丁和四季豆段，淋剩余生抽和蚝油大火翻炒40秒，撒白芝麻出锅。"
+          ],
+          tip: "免油炸版辣子鸡！鸡腿丁煎出焦香，混入脆甜莲藕丁和四季豆，一口一个停不下来。"
+        },
+        {
+          id: "lu_25",
+          name: "鲍汁杏鲍菇片炒瘦牛肉 + 杂粮饭",
+          flavor: "菌菇肉香交融",
+          singleKcal: 520,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "牛里脊肉(切薄片)", dual: "190g", single: "95g" },
+            { name: "杏鲍菇(切薄片)+西蓝花小朵", dual: "杏鲍菇200g/西蓝花140g", single: "杏鲍菇100g/西蓝花70g" },
+            { name: "蒜片、彩椒片", dual: "蒜10g/彩椒50g", single: "减半" },
+            { name: "大米+燕麦米(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "12g", single: "6g" },
+            { name: "鲍鱼汁/蚝油、生抽、黑胡椒", dual: "鲍鱼汁12g/生抽8g/黑椒1g", single: "减半" }
+          ],
+          steps: [
+            "牛肉片加4g生抽、黑胡椒和少许淀粉抓匀；西蓝花沸水焯45秒捞出。",
+            "不粘锅放6g油滑炒牛肉片变色盛出；再放6g油下杏鲍菇片煎至两面微黄出香。",
+            "倒入西蓝花、彩椒和牛肉片，淋鲍鱼汁和剩余生抽大火翻炒30秒出锅。"
+          ],
+          tip: "杏鲍菇煎出焦边后有鲍鱼般的弹牙肉感，与嫩牛肉片一起炒，双重满足。"
+        },
+        {
+          id: "lu_26",
+          name: "酸辣白菜粉丝炒鸡胸丝 + 二米杂粮饭",
+          flavor: "快手家常酸辣",
+          singleKcal: 515,
+          macros: { c: 64, p: 33, f: 14 },
+          ingredients: [
+            { name: "新鲜鸡胸肉(切细丝)", dual: "200g", single: "100g" },
+            { name: "大白菜帮丝+绿豆粉丝(泡软)", dual: "白菜260g/粉丝40g", single: "白菜130g/粉丝20g" },
+            { name: "青红椒丝、干辣椒、蒜末", dual: "青红椒60g/干辣椒4g/蒜10g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "135g", single: "67.5g" },
+            { name: "食用油", dual: "12g", single: "6g" },
+            { name: "陈醋、生抽、蚝油", dual: "陈醋15g/生抽10g/蚝油6g", single: "减半" }
+          ],
+          steps: [
+            "鸡胸丝加4g生抽和少许淀粉抓匀；大白菜顺纹切细丝；粉丝温水泡软剪短。",
+            "不粘锅放12g油爆香蒜末和干辣椒，滑炒鸡胸丝至变白，倒入大白菜丝大火炒软。",
+            "放入泡软的粉丝，沿锅边烹入陈醋、剩余生抽和蚝油，大火翻炒45秒至粉丝入味出锅。"
+          ],
+          tip: "白菜帮水分足、热量极低，搭配酸辣粉丝和嫩鸡丝，10分钟搞定一餐。"
+        },
+        {
+          id: "lu_27",
+          name: "酱椒蒸巴沙鱼柳配金针菇娃娃菜 + 杂粮饭",
+          flavor: "剁椒鲜辣一锅蒸",
+          singleKcal: 515,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "巴沙鱼/龙利鱼柳(切块)", dual: "280g", single: "140g" },
+            { name: "金针菇+娃娃菜叶", dual: "金针菇160g/娃娃菜180g", single: "金针菇80g/娃娃菜90g" },
+            { name: "剁椒酱/双色酱椒、蒜末、葱花", dual: "剁椒25g/蒜12g/葱10g", single: "减半" },
+            { name: "大米+黑米(生重)", dual: "160g", single: "80g" },
+            { name: "食用油", dual: "12g", single: "6g" },
+            { name: "蒸鱼豉油/生抽、白胡椒粉", dual: "蒸鱼豉油12g/胡椒1g", single: "减半" }
+          ],
+          steps: [
+            "鱼柳切厚块用白胡椒抓匀；深盘底部铺娃娃菜和金针菇，上面摆鱼块。",
+            "锅放12g油小火炒香蒜末和剁椒酱，均匀铺在鱼块上，蒸锅上汽后大火蒸8分钟。",
+            "出锅倒掉多余腥水，淋入蒸鱼豉油，撒上葱花即可，鱼肉鲜辣滑嫩。"
+          ],
+          tip: "巴沙鱼高蛋白低脂肪、无刺不腥，蒸出来的汤汁拌黑米饭超级鲜美。"
+        },
+        {
+          id: "lu_28",
+          name: "麻婆豆腐滑牛肉粒 + 二米杂粮饭",
+          flavor: "川香麻辣下饭王",
+          singleKcal: 525,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "牛里脊肉(切小粒)", dual: "170g", single: "85g" },
+            { name: "嫩豆腐/南豆腐(切2cm方块)", dual: "240g", single: "120g" },
+            { name: "青蒜苗碎/小葱花", dual: "30g", single: "15g" },
+            { name: "大米+糙米(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "11g", single: "5.5g" },
+            { name: "郫县豆瓣酱、花椒粉、生抽、水淀粉", dual: "豆瓣10g/花椒粉2g/生抽8g/淀粉6g", single: "减半" }
+          ],
+          steps: [
+            "豆腐切块加少许盐沸水焯烫1分钟捞出（不易碎且去豆腥）；牛肉粒加生抽抓匀。",
+            "不粘锅放11g油炒散牛肉粒，下郫县豆瓣酱和蒜末炒出红油，加1碗清水煮沸。",
+            "放入豆腐块小火咕嘟3分钟，分两次淋入水淀粉勾芡至汤汁浓亮，撒青蒜苗和花椒粉出锅。"
+          ],
+          tip: "把经典肉末升级成大颗瘦牛肉粒，蛋白质翻倍，麻辣鲜香超级下饭。"
+        },
+        {
+          id: "lu_29",
+          name: "番茄洋葱炖鸡胸肉丸子配油菜 + 杂粮饭",
+          flavor: "Q弹自制低脂丸",
+          singleKcal: 520,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "新鲜鸡胸肉(剁泥)+鸡蛋清1个", dual: "鸡胸210g+蛋清1个", single: "鸡胸105g+半个蛋清" },
+            { name: "熟大番茄(切丁)+小油菜", dual: "番茄260g/油菜160g", single: "番茄130g/油菜80g" },
+            { name: "洋葱碎、胡萝卜碎(拌入肉泥)", dual: "洋葱50g/胡萝卜40g", single: "减半" },
+            { name: "大米+燕麦米(生重)", dual: "155g", single: "77.5g" },
+            { name: "食用油", dual: "11g", single: "5.5g" },
+            { name: "生抽、蚝油、白胡椒、玉米淀粉", dual: "生抽10g/蚝油6g/淀粉6g", single: "减半" }
+          ],
+          steps: [
+            "鸡胸肉剁泥，加入洋葱碎、胡萝卜碎、蛋清、5g生抽、白胡椒和淀粉顺时针搅拌上劲。",
+            "深锅放11g油炒香剩余洋葱和番茄丁，炒出红汁后加2碗清水煮沸，转小火虎口挤入鸡肉丸煮3分钟。",
+            "丸子浮起后放入小油菜烫熟，加剩余生抽和蚝油调味即可出锅。"
+          ],
+          tip: "纯鸡胸肉自己剁泥做丸子，零淀粉添加剂、口感Q弹多汁，裹满番茄汤超好吃。"
+        },
+        {
+          id: "lu_30",
+          name: "耗油生菜香菇滑鸡片 + 二米杂粮饭",
+          flavor: "粤式清鲜快炒",
+          singleKcal: 515,
+          macros: { c: 65, p: 33, f: 14 },
+          ingredients: [
+            { name: "新鲜鸡胸肉(切薄片)", dual: "210g", single: "105g" },
+            { name: "鲜香菇切片+球生菜/油麦菜", dual: "香菇160g/生菜200g", single: "香菇80g/生菜100g" },
+            { name: "蒜末、红椒丝", dual: "蒜12g/红椒20g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "160g", single: "80g" },
+            { name: "食用油", dual: "12g", single: "6g" },
+            { name: "蚝油、生抽、白胡椒、淀粉", dual: "蚝油12g/生抽8g/淀粉4g", single: "减半" }
+          ],
+          steps: [
+            "鸡胸肉逆纹切薄片，加4g生抽、白胡椒和淀粉抓匀锁水；香菇切片。",
+            "不粘锅放12g油爆香蒜末，下香菇片炒软出鲜，滑入鸡片大火炒至变白。",
+            "倒入撕块的球生菜，淋蚝油和剩余生抽大火翻炒15秒至生菜断生即刻出锅。"
+          ],
+          tip: "生菜最后下锅快炒15秒保持爽脆清甜，整道菜清淡鲜美、营养毫无流失。"
         }
       ],
 
       dinner: [
         {
           id: "dn_1",
+          name: "菌菇嫩豆腐滑鸡片煲 + 小碗杂粮饭",
+          flavor: "鲜美一锅炖",
           singleKcal: 390,
           macros: { c: 49, p: 25, f: 10 },
-          tip: "鸭血几乎零脂肪且富含血红素铁，把青椒和韭菜一起烧入锅中，省去单独炒青菜的步骤，饱腹又轻松。",
-          dishes: [
-            {
-              name: "韭菜青椒烧嫩鸭血 + 杂粮饭",
-              flavor: "一道快手炖菜",
-              singleKcal: 390,
-              macros: { c: 49, p: 25, f: 10 },
-              ingredients: [
-                { name: "盒装鲜鸭血(切块)", dual: "340g", single: "170g" },
-                { name: "嫩韭菜段+青椒块", dual: "韭菜120g/青椒140g", single: "韭菜60g/青椒70g" },
-                { name: "大米+燕麦米(生重)", dual: "115g", single: "57.5g" },
-                { name: "食用油", dual: "12g", single: "6g" },
-                { name: "生抽、豆瓣酱、水淀粉", dual: "生抽10g/豆瓣5g/淀粉4g", single: "减半" }
-              ],
-              steps: [
-                "鸭血切厚片冷水下锅煮沸1分钟去腥捞出；备好韭菜段、青椒块与蒜末。",
-                "不粘锅放12g油爆香豆瓣酱、蒜末与青椒块，加半碗清水和生抽煮开。",
-                "滑入鸭血小火咕嘟2分钟入味，淋少许水淀粉勾薄芡，撒韭菜段翻匀即关火，配小碗杂粮饭超暖胃。"
-              ]
-            }
-          ]
+          ingredients: [
+            { name: "鸡胸肉(切薄片)", dual: "160g", single: "80g" },
+            { name: "嫩豆腐/南豆腐", dual: "160g", single: "80g" },
+            { name: "白玉菇+娃娃菜叶", dual: "白玉菇140g/娃娃菜140g", single: "减半" },
+            { name: "大米+燕麦米(生重)", dual: "115g", single: "57.5g" },
+            { name: "食用油", dual: "11g", single: "5.5g" },
+            { name: "生抽、蚝油、白胡椒粉", dual: "生抽10g/蚝油6g/胡椒1g", single: "减半" }
+          ],
+          steps: [
+            "鸡胸肉逆纹切薄片，加4g生抽、白胡椒粉和少许淀粉抓匀锁水；白玉菇去根、娃娃菜切段。",
+            "深锅放11g油爆香葱姜末，倒入白玉菇炒软出鲜，加1.5碗清水、豆腐块、生抽和蚝油煮开。",
+            "放入娃娃菜煮1分钟，转小火分散滑入鸡片烫40秒至变白熟透，撒葱花连汤带菜配饭。"
+          ],
+          tip: "菌菇自带天然谷氨酸鲜味，动植物双蛋白搭配高纤娃娃菜，晚餐毫无肠胃负担。"
         },
         {
           id: "dn_2",
-          singleKcal: 395,
-          macros: { c: 49, p: 25, f: 11 },
-          tip: "把清甜丝瓜直接放进鲈鱼块里一起少油煎焖！鱼肉的鲜味渗入丝瓜中，贝贝南瓜同步上锅蒸，晚饭一锅一笼全搞定。",
-          dishes: [
-            {
-              name: "家常酱椒丝瓜焖鲈鱼块 + 蒸贝贝南瓜",
-              flavor: "一锅鲜甜微辣",
-              singleKcal: 395,
-              macros: { c: 49, p: 25, f: 11 },
-              ingredients: [
-                { name: "去骨鲈鱼柳(切块)", dual: "240g", single: "120g" },
-                { name: "去皮八棱丝瓜+青红椒", dual: "丝瓜260g/青红椒80g", single: "丝瓜130g/青红椒40g" },
-                { name: "贝贝南瓜(去籽生重)", dual: "340g", single: "170g" },
-                { name: "食用油", dual: "11g", single: "5.5g" },
-                { name: "生抽、黄豆酱、镇江香醋", dual: "生抽10g/黄豆酱6g/醋5g", single: "减半" }
-              ],
-              steps: [
-                "贝贝南瓜切块上锅蒸12分钟作为晚餐优质慢碳；鲈鱼块吸干水分撒少许白胡椒。",
-                "不粘锅放11g油下姜蒜和鲈鱼块，中小火两面煎1.5分钟至微黄。",
-                "加入黄豆酱、生抽、香醋和半碗热水，放入丝瓜块与青红椒块盖盖焖煮2.5分钟，大火收汁即可。"
-              ]
-            }
-          ]
+          name: "冬阴功酸辣鲜虾菌菇魔芋锅 + 杂粮饭",
+          flavor: "泰式酸辣海鲜锅",
+          singleKcal: 390,
+          macros: { c: 49, p: 25, f: 10 },
+          ingredients: [
+            { name: "鲜剥青虾仁/去头大虾", dual: "240g", single: "120g" },
+            { name: "魔芋结(低卡饱腹)", dual: "200g", single: "100g" },
+            { name: "海鲜菇+番茄块+油麦菜", dual: "海鲜菇100g/番茄120g/油麦菜100g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "115g", single: "57.5g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "冬阴功酱料包、青柠半颗、香菜", dual: "冬阴功酱20g/青柠半颗", single: "减半" }
+          ],
+          steps: [
+            "汤锅放10g油炒香番茄块和冬阴功酱，倒入2碗清水煮沸（想奶香浓郁可加2勺低脂牛奶）。",
+            "放入冲洗干净的魔芋结和海鲜菇中火煮3分钟。",
+            "下入大虾仁和油麦菜煮1.5分钟至虾仁卷曲变红，关火挤入青柠汁撒香菜，配小碗杂粮饭享用。"
+          ],
+          tip: "利用魔芋结增加爽滑面条口感，搭配小碗糙米饭精准补足碳水，酸辣开胃越吃越瘦。"
         },
         {
           id: "dn_3",
-          singleKcal: 385,
-          macros: { c: 48, p: 24, f: 11 },
-          tip: "苏北夏秋最爱“肉末干煸长豆角”！先焯水再少油干煸出虎皮皱纹，搭配蒸红心红薯，香辣下饭又不怕胖。",
-          dishes: [
-            {
-              name: "蒜香肉末干煸长豆角 + 蒸红薯",
-              flavor: "咸香微辣",
-              singleKcal: 385,
-              macros: { c: 48, p: 24, f: 11 },
-              ingredients: [
-                { name: "瘦猪里脊肉末", dual: "160g", single: "80g" },
-                { name: "嫩长豆角(豇豆切段)", dual: "320g", single: "160g" },
-                { name: "红心红薯(生重)", dual: "320g", single: "160g" },
-                { name: "蒜末、小米辣、花椒", dual: "蒜15g/辣5g/花椒1g", single: "减半" },
-                { name: "食用油", dual: "10g", single: "5g" },
-                { name: "生抽、蚝油", dual: "生抽10g/蚝油6g", single: "减半" }
-              ],
-              steps: [
-                "红薯洗净切块上锅蒸12分钟；长豆角切5厘米段沸水焯烫2分钟至断生捞出沥干。",
-                "不粘锅放10g油下瘦肉末炒散变色，加花椒、蒜末和小米辣炒出香味。",
-                "倒入豆角中火干煸1.5分钟至表皮微起虎皮，淋生抽和蚝油翻匀出锅，配蒸红薯绝佳。"
-              ]
-            }
-          ]
+          name: "金银蒜蓉粉丝蒸娃娃菜巴沙鱼柳",
+          flavor: "清蒸蒜香一盘出",
+          singleKcal: 390,
+          macros: { c: 49, p: 25, f: 10 },
+          ingredients: [
+            { name: "巴沙鱼/龙利鱼柳(切厚片)", dual: "260g", single: "130g" },
+            { name: "娃娃菜(竖切长条)", dual: "300g", single: "150g" },
+            { name: "龙口绿豆粉丝(干重泡软)", dual: "100g", single: "50g" },
+            { name: "蒜末、小米辣、小葱花", dual: "蒜20g/辣5g/葱10g", single: "减半" },
+            { name: "食用油", dual: "13g", single: "6.5g" },
+            { name: "生抽、蚝油、白胡椒粉", dual: "生抽12g/蚝油6g/胡椒1g", single: "减半" }
+          ],
+          steps: [
+            "粉丝温水泡软剪短；鱼柳切片加白胡椒和4g生抽抓匀；锅放13g油小火炒香蒜末、小米辣、剩余生抽和蚝油成蒜蓉酱。",
+            "深盘底部铺娃娃菜条，中间铺泡软的粉丝，最上层铺巴沙鱼片，均匀淋上蒜蓉酱。",
+            "蒸锅上汽后大火蒸8分钟，出锅撒葱花即可，粉丝当主食一盘吃光超省事。"
+          ],
+          tip: "粉丝吸饱了鱼肉和蒜蓉的鲜汁直接当主食，不用额外煮米饭，零油烟懒人福音。"
         },
         {
           id: "dn_4",
-          singleKcal: 390,
+          name: "板栗南瓜油菜焖去皮鸡腿块",
+          flavor: "天然甜糯一锅焖",
+          singleKcal: 395,
           macros: { c: 49, p: 24, f: 11 },
-          tip: "把脆甜马蹄、嫩鸡丁和大白菜片合炒成一盘！不用另煮米饭，搭配蒸甜糯玉米棒，洗菜洗锅5分钟搞定。",
-          dishes: [
-            {
-              name: "马蹄白菜炒嫩鸡胸丁 + 蒸甜玉米",
-              flavor: "清甜爽脆",
-              singleKcal: 390,
-              macros: { c: 49, p: 24, f: 11 },
-              ingredients: [
-                { name: "新鲜鸡胸肉(切丁)", dual: "180g", single: "90g" },
-                { name: "去皮马蹄丁+黄心大白菜", dual: "马蹄120g/白菜260g", single: "马蹄60g/白菜130g" },
-                { name: "甜糯玉米棒(可食部分)", dual: "260g", single: "130g" },
-                { name: "食用油", dual: "12g", single: "6g" },
-                { name: "生抽、蚝油、淀粉、葱姜", dual: "生抽10g/蚝油6g/淀粉3g", single: "减半" }
-              ],
-              steps: [
-                "玉米切段上锅蒸10分钟；鸡胸肉切丁加5g生抽、淀粉抓匀；大白菜切片、马蹄切丁。",
-                "不粘锅放12g油爆香葱姜，滑炒鸡丁至变白，倒入马蹄丁和白菜帮大火炒1分钟。",
-                "下白菜叶、剩余生抽和蚝油快炒30秒出锅，清甜脆嫩特别适合晚餐。"
-              ]
-            }
-          ]
+          ingredients: [
+            { name: "去皮鸡腿肉(斩块)", dual: "200g", single: "100g" },
+            { name: "熟板栗仁+老南瓜块(主食)", dual: "板栗80g/老南瓜260g", single: "板栗40g/南瓜130g" },
+            { name: "小油菜/上海青(对半切)", dual: "200g", single: "100g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "生抽、老抽、蚝油、姜片", dual: "生抽10g/老抽2g/蚝油6g/姜8g", single: "减半" }
+          ],
+          steps: [
+            "鸡腿肉切块加5g生抽抓匀；老南瓜去皮切大块（防止炖化）。",
+            "不粘锅放10g油爆香姜片，下鸡腿块炒至变色，加剩余生抽、老抽、蚝油和1碗热水煮开。",
+            "放入板栗仁和老南瓜块盖盖中小火焖8分钟，最后放入小油菜烫熟收汁即可，无需另煮米饭。"
+          ],
+          tip: "板栗和老南瓜自带天然甜味，直接充当优质慢碳主食，秋冬晚上吃太治愈了。"
         },
         {
           id: "dn_5",
-          singleKcal: 390,
-          macros: { c: 49, p: 25, f: 10 },
-          tip: "苏北家常“鲫鱼萝卜豆腐汤”一锅端！鱼肉、嫩豆腐与白萝卜丝同煮出奶白鲜汤，喝汤吃菜配小碗杂粮饭暖心又消肿。",
-          dishes: [
-            {
-              name: "白萝卜丝鲫鱼嫩豆腐汤 + 杂粮饭",
-              flavor: "奶白鲜甜",
-              singleKcal: 390,
-              macros: { c: 49, p: 25, f: 10 },
-              ingredients: [
-                { name: "鲜活鲫鱼(宰杀洗净)", dual: "1条(约320g)", single: "半条(160g)" },
-                { name: "嫩豆腐/北豆腐", dual: "180g", single: "90g" },
-                { name: "白萝卜丝+香菜/葱花", dual: "萝卜260g/葱香菜15g", single: "萝卜130g/葱8g" },
-                { name: "大米+糙米(生重)", dual: "115g", single: "57.5g" },
-                { name: "食用油", dual: "8g", single: "4g" },
-                { name: "食盐、白胡椒粉、姜片", dual: "盐2.5g/胡椒1g/姜10g", single: "减半" }
-              ],
-              steps: [
-                "鲫鱼洗净腹内黑膜擦干水分；不粘锅放8g油下姜片，将鲫鱼两面煎至微黄。",
-                "冲入足量开水大火滚煮8分钟出奶白汤，放入白萝卜丝和豆腐块再煮4分钟。",
-                "加盐和白胡椒粉调味，撒香葱香菜出锅，配小碗杂粮饭喝汤吃鱼超舒服。"
-              ]
-            }
-          ]
+          name: "日式寿喜烧风味瘦牛肉蔬菜锅 + 杂粮饭",
+          flavor: "日式鲜甜寿喜锅",
+          singleKcal: 395,
+          macros: { c: 49, p: 25, f: 11 },
+          ingredients: [
+            { name: "牛里脊/吊龙(切薄片)", dual: "180g", single: "90g" },
+            { name: "嫩豆腐+魔芋丝", dual: "豆腐140g/魔芋丝120g", single: "豆腐70g/魔芋丝60g" },
+            { name: "娃娃菜+鲜香菇+大葱段", dual: "娃娃菜160g/香菇80g/葱40g", single: "减半" },
+            { name: "大米+黑米(生重)", dual: "115g", single: "57.5g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "生抽、零卡代糖、料酒/味啉", dual: "生抽14g/代糖4g/料酒8g", single: "减半" }
+          ],
+          steps: [
+            "浅口炖锅放10g油把大葱段煎出焦香，倒入1.5碗清水、生抽、代糖和料酒煮成寿喜汤底。",
+            "码入娃娃菜、香菇、豆腐块和魔芋丝，中火煮4分钟至蔬菜变软入味。",
+            "铺入牛里脊薄片烫煮35秒至变色立即关火（保持嫩滑），配小碗杂粮饭超满足。"
+          ],
+          tip: "把高脂肥牛换成极瘦的牛里脊薄片，和娃娃菜、香菇、魔芋丝一起咕嘟，鲜甜暖胃。"
         },
         {
           id: "dn_6",
-          singleKcal: 390,
-          macros: { c: 49, p: 24, f: 11 },
-          tip: "花甲（蛤蜊）高蛋白几乎零脂肪，搭配冬瓜片和绿豆粉丝一锅煮！粉丝直接充当晚餐主食，鲜掉眉毛还不用洗炒锅。",
-          dishes: [
-            {
-              name: "蒜蓉冬瓜花甲煮粉丝",
-              flavor: "一锅鲜汤主食",
-              singleKcal: 390,
-              macros: { c: 49, p: 24, f: 11 },
-              ingredients: [
-                { name: "吐沙鲜花甲/蛤蜊(带壳)", dual: "500g(约160g肉)", single: "250g(约80g肉)" },
-                { name: "去皮冬瓜片+金针菇", dual: "冬瓜300g/金针菇100g", single: "冬瓜150g/金针菇50g" },
-                { name: "龙口绿豆粉丝(干重)", dual: "100g", single: "50g" },
-                { name: "蒜末、小米辣、香葱", dual: "蒜15g/辣5g/葱10g", single: "减半" },
-                { name: "食用油", dual: "14g", single: "7g" },
-                { name: "生抽、蚝油、料酒", dual: "生抽10g/蚝油6g/料酒8g", single: "减半" }
-              ],
-              steps: [
-                "绿豆粉丝温水泡软；花甲冷水下锅加料酒煮至开口立刻捞出洗净。",
-                "汤锅放14g油小火炒香蒜末和小米辣，加两碗清水、生抽和蚝油煮开，下冬瓜片和金针菇煮4分钟。",
-                "放入泡软的粉丝和花甲再煮1.5分钟，撒香葱出锅，连汤带粉一碗全搞定。"
-              ]
-            }
-          ]
+          name: "西蓝花虾仁碎豆腐黄金炒饭 + 小碗杂粮饭",
+          flavor: "伪炒饭高蛋白",
+          singleKcal: 385,
+          macros: { c: 48, p: 24, f: 11 },
+          ingredients: [
+            { name: "鲜剥虾仁(切小丁)", dual: "180g", single: "90g" },
+            { name: "北豆腐/老豆腐(捏碎)", dual: "180g", single: "90g" },
+            { name: "西蓝花(切碎末)+胡萝卜碎", dual: "西蓝花200g/胡萝卜60g", single: "减半" },
+            { name: "蒸熟杂粮饭(生米110g煮熟)", dual: "110g(生重)", single: "55g(生重)" },
+            { name: "食用油", dual: "11g", single: "5.5g" },
+            { name: "生抽、蚝油、黑胡椒、葱花", dual: "生抽10g/蚝油6g/胡椒1g", single: "减半" }
+          ],
+          steps: [
+            "北豆腐用手捏成米粒状碎末；西蓝花和胡萝卜切细碎；虾仁切丁加黑胡椒抓匀。",
+            "不粘锅放11g油下豆腐碎中火煸炒2分钟炒干水汽至微黄，倒入虾仁丁炒至变红。",
+            "倒入西蓝花碎、胡萝卜碎和熟杂粮饭，加生抽和蚝油大火翻炒1.5分钟，撒葱花出锅。"
+          ],
+          tip: "把北豆腐压碎炒干水分，模仿炒鸡蛋的颗粒感，让炒饭体积翻倍、蛋白质爆表。"
         },
         {
           id: "dn_7",
-          singleKcal: 385,
-          macros: { c: 48, p: 24, f: 11 },
-          tip: "江苏家常“肉末蒸水蛋”的升级一锅蒸！鸡蛋羹底部铺一层嫩豆腐和香菇丁，顶部淋少油肉末酱汁，配紫薯全靠蒸锅完成。",
-          dishes: [
-            {
-              name: "香菇肉末嫩豆腐蒸水蛋 + 蒸紫薯",
-              flavor: "滑嫩零油烟",
-              singleKcal: 385,
-              macros: { c: 48, p: 24, f: 11 },
-              ingredients: [
-                { name: "鸡蛋+内酯豆腐", dual: "鸡蛋2个+豆腐200g", single: "鸡蛋1个+豆腐100g" },
-                { name: "瘦猪里脊肉末", dual: "100g", single: "50g" },
-                { name: "鲜香菇丁+小葱花", dual: "香菇100g/葱10g", single: "香菇50g/葱5g" },
-                { name: "紫薯(生重)", dual: "300g", single: "150g" },
-                { name: "食用油", dual: "8g", single: "4g" },
-                { name: "生抽、蚝油", dual: "生抽10g/蚝油5g", single: "减半" }
-              ],
-              steps: [
-                "内酯豆腐切块铺碗底，打入鸡蛋加1.2倍温水搅匀淋在豆腐上，与紫薯块一同上锅蒸10分钟。",
-                "等待期间，小锅放8g油炒散肉末和香菇丁，加生抽、蚝油和2勺水煮成浓香肉汁。",
-                "出锅后把香菇肉末淋在嫩滑的豆腐蛋羹上，撒葱花配紫薯食用。"
-              ]
-            }
-          ]
+          name: "云贵酸辣柠檬手撕鸡丝拌豆芽 + 蒸紫薯",
+          flavor: "酸辣爽脆零油烟",
+          singleKcal: 390,
+          macros: { c: 49, p: 25, f: 10 },
+          ingredients: [
+            { name: "去皮鸡胸肉(煮熟撕丝)", dual: "190g", single: "95g" },
+            { name: "绿豆芽(焯熟)+黄瓜丝", dual: "豆芽160g/黄瓜160g", single: "豆芽80g/黄瓜80g" },
+            { name: "蒸紫薯(去皮生重)", dual: "300g", single: "150g" },
+            { name: "熟白芝麻/香油", dual: "11g", single: "5.5g" },
+            { name: "柠檬半颗、生抽、香醋、蒜末、小米辣", dual: "生抽12g/醋10g/蒜10g/辣5g", single: "减半" }
+          ],
+          steps: [
+            "紫薯切块上锅蒸12分钟；鸡胸肉冷水加葱姜料酒煮10分钟捞出放凉撕成细丝。",
+            "绿豆芽沸水焯烫30秒过凉沥干，黄瓜切细丝。",
+            "将鸡丝、豆芽、黄瓜丝放一大碗，挤入柠檬汁，加生抽、香醋、蒜末、小米辣和香油拌匀，配蒸紫薯。"
+          ],
+          tip: "不用开炒锅，鸡胸肉水煮撕丝后和黄瓜丝、豆芽拌入酸辣柠檬汁，清爽开胃。"
         },
         {
           id: "dn_8",
-          singleKcal: 395,
-          macros: { c: 49, p: 25, f: 11 },
-          tip: "把鲜虾仁、杏鲍菇丁和青椒粒直接和杂粮饭同焖一锅！开盖满屋菌菇虾仁香，懒人晚餐天花板。",
-          dishes: [
-            {
-              name: "杏鲍菇青椒鲜虾仁一锅焖饭",
-              flavor: "懒人电饭煲一锅出",
-              singleKcal: 395,
-              macros: { c: 49, p: 25, f: 11 },
-              ingredients: [
-                { name: "鲜剥青虾仁(开背)", dual: "220g", single: "110g" },
-                { name: "杏鲍菇丁+青椒丁+胡萝卜丁", dual: "杏鲍菇160g/青椒80g/胡萝卜60g", single: "减半" },
-                { name: "大米+糙米(生重)", dual: "115g", single: "57.5g" },
-                { name: "食用油", dual: "12g", single: "6g" },
-                { name: "生抽、蚝油、黑胡椒粉", dual: "生抽12g/蚝油8g/胡椒1g", single: "减半" }
-              ],
-              steps: [
-                "大米糙米淘净入电饭煲，加正常煮饭水量；虾仁用料酒、黑胡椒抓腌5分钟。",
-                "不粘锅放12g油把杏鲍菇丁和胡萝卜丁炒出香气，加生抽、蚝油拌匀后铺在米上，按正常煮饭键。",
-                "煮饭键跳起前5分钟，铺入虾仁和青椒丁盖盖焖熟，出锅翻拌均匀即可。"
-              ]
-            }
-          ]
+          name: "广式风味香菇青豆鸡胸肉电饭煲焖饭",
+          flavor: "电饭煲懒人焖饭",
+          singleKcal: 390,
+          macros: { c: 49, p: 24, f: 11 },
+          ingredients: [
+            { name: "新鲜鸡胸肉(切小丁)", dual: "190g", single: "95g" },
+            { name: "干/鲜香菇丁+胡萝卜丁+青豆", dual: "香菇120g/胡萝卜80g/青豆60g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "110g", single: "55g" },
+            { name: "食用油", dual: "11g", single: "5.5g" },
+            { name: "生抽、老抽、蚝油、白胡椒", dual: "生抽12g/老抽2g/蚝油6g", single: "减半" }
+          ],
+          steps: [
+            "大米糙米淘净入电饭煲，加比平时略少的清水；鸡胸肉丁加生抽、老抽、蚝油和白胡椒腌制10分钟。",
+            "不粘锅放11g油把香菇丁、胡萝卜丁和腌好的鸡丁炒香至鸡丁表面微焦。",
+            "连汤汁一起倒入电饭煲铺在米上，撒入青豆，按正常煮饭键，跳起后焖5分钟拌匀即可。"
+          ],
+          tip: "用低脂鸡胸肉粒代替高脂广式腊肠，同样酱香油润，按下煮饭键就能坐等开饭。"
         },
         {
           id: "dn_9",
+          name: "丝瓜花甲卧蛋鲜汤 + 小碗杂粮饭",
+          flavor: "江海清鲜汤煲",
           singleKcal: 390,
-          macros: { c: 49, p: 24, f: 11 },
-          tip: "苏北爽口凉拌/快煮菜！手撕鸡丝、脆嫩莴笋丝与木耳丝一碗拌匀，淋一勺灵魂镇江香醋蒜泥汁，配蒸山药清爽零负担。",
-          dishes: [
-            {
-              name: "镇江香醋手撕鸡丝拌莴笋木耳 + 蒸山药",
-              flavor: "酸辣爽口",
-              singleKcal: 390,
-              macros: { c: 49, p: 24, f: 11 },
-              ingredients: [
-                { name: "去皮鸡胸肉(煮熟撕丝)", dual: "180g", single: "90g" },
-                { name: "去皮莴笋丝+泡发黑木耳", dual: "莴笋220g/木耳80g", single: "莴笋110g/木耳40g" },
-                { name: "铁棍山药(带皮生重)", dual: "360g", single: "180g" },
-                { name: "香油/芝麻油", dual: "12g", single: "6g" },
-                { name: "镇江香醋、生抽、蒜末、小米辣", dual: "醋15g/生抽10g/蒜12g/辣5g", single: "减半" }
-              ],
-              steps: [
-                "铁棍山药切段与鸡胸肉一同煮/蒸10分钟（鸡肉冷水加葱姜料酒煮熟后撕丝）。",
-                "黑木耳焯水1分钟切丝，莴笋切细丝加少许盐抓腌2分钟挤去多余水分。",
-                "将鸡丝、莴笋丝、木耳丝放一碗，淋入香醋、生抽、蒜末、小米辣和香油拌匀，配蒸山药超满足。"
-              ]
-            }
-          ]
+          macros: { c: 49, p: 25, f: 10 },
+          ingredients: [
+            { name: "吐沙鲜花甲(带壳)+鸡蛋1个", dual: "花甲400g+鸡蛋1个", single: "花甲200g+半个蛋" },
+            { name: "去皮丝瓜(滚刀块)", dual: "320g", single: "160g" },
+            { name: "大米+燕麦米(生重)", dual: "115g", single: "57.5g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "食盐、白胡椒粉、姜丝、葱花", dual: "盐2g/胡椒1g/姜8g", single: "减半" }
+          ],
+          steps: [
+            "花甲冷水下锅煮至开口立即捞出洗净；丝瓜去皮切滚刀块。",
+            "汤锅放10g油爆香姜丝，倒入丝瓜块中火炒软，加1.5碗开水煮沸。",
+            "转小火打入1个鸡蛋焖煮3分钟至定型，放入花甲、盐和白胡椒粉再煮1分钟，撒葱花配饭享用。"
+          ],
+          tip: "丝瓜滑嫩清甜、花甲鲜掉眉毛，加一颗水波蛋卧在汤里，蛋白质拉满又低脂。"
         },
         {
           id: "dn_10",
+          name: "浓汁番茄西蓝花滑炒鸡蛋 + 蒸红心蜜薯",
+          flavor: "国民家常一锅炒",
+          singleKcal: 390,
+          macros: { c: 49, p: 24, f: 11 },
+          ingredients: [
+            { name: "新鲜鸡蛋(打散)", dual: "3个(约165g)", single: "1.5个(82.5g)" },
+            { name: "熟透大番茄(切块)+西蓝花小朵", dual: "番茄280g/西蓝花180g", single: "番茄140g/西蓝花90g" },
+            { name: "红心蜜薯(生重)", dual: "300g", single: "150g" },
+            { name: "食用油", dual: "8g", single: "4g" },
+            { name: "生抽、番茄酱(无糖)、食盐、葱花", dual: "生抽6g/番茄酱8g/盐1.5g", single: "减半" }
+          ],
+          steps: [
+            "红薯切块上锅蒸12分钟；西蓝花掰小朵沸水焯烫45秒捞出；鸡蛋加少许盐打散。",
+            "不粘锅放8g油滑炒鸡蛋至蓬松凝固盛出；原锅不用洗直接下番茄块加盐炒出浓汁。",
+            "加入番茄酱和少许水煮匀，倒入西蓝花和炒蛋大火翻炒30秒裹满番茄汁，撒葱花出锅。"
+          ],
+          tip: "番茄炒蛋中加入焯水断生的西蓝花小朵同炒，一锅集齐维C、番茄红素和优质蛋白。"
+        },
+        {
+          id: "dn_11",
+          name: "紫菜虾皮鸡肉丸子冬瓜汤 + 杂粮饭",
+          flavor: "清淡消肿汤煲",
+          singleKcal: 385,
+          macros: { c: 48, p: 25, f: 10 },
+          ingredients: [
+            { name: "新鲜鸡胸肉(剁泥)", dual: "180g", single: "90g" },
+            { name: "去皮冬瓜片+免洗紫菜+淡干虾皮", dual: "冬瓜300g/紫菜8g/虾皮6g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "115g", single: "57.5g" },
+            { name: "香油/芝麻油", dual: "10g", single: "5g" },
+            { name: "食盐、白胡椒粉、姜末、葱花", dual: "盐2g/胡椒1g/姜8g", single: "减半" }
+          ],
+          steps: [
+            "鸡胸肉加姜末、1g盐、白胡椒和1勺水剁成细腻肉泥搅拌上劲。",
+            "汤锅加2碗清水和冬瓜片煮沸，转小火用勺子舀入鸡肉丸煮3分钟至全部浮起。",
+            "放入紫菜和淡干虾皮再煮1分钟，加剩余盐调味，出锅滴香油撒葱花。"
+          ],
+          tip: "冬瓜利水消肿、紫菜富含碘和膳食纤维，晚上吃咸了或水肿时喝这一锅最舒服。"
+        },
+        {
+          id: "dn_12",
+          name: "酸汤肥牛风味瘦牛肉金针菇煲 + 杂粮饭",
+          flavor: "金汤酸辣开胃",
+          singleKcal: 395,
+          macros: { c: 49, p: 25, f: 11 },
+          ingredients: [
+            { name: "牛里脊/吊龙(切薄片)", dual: "180g", single: "90g" },
+            { name: "金针菇+豆芽/娃娃菜", dual: "金针菇160g/娃娃菜160g", single: "减半" },
+            { name: "海南黄灯笼辣椒酱、蒜末、小米辣", dual: "黄灯笼酱20g/蒜12g/辣5g", single: "减半" },
+            { name: "大米+燕麦米(生重)", dual: "115g", single: "57.5g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "白醋/米醋、生抽、食盐", dual: "米醋10g/生抽8g/盐1g", single: "减半" }
+          ],
+          steps: [
+            "牛肉薄片加4g生抽和少许淀粉抓匀；金针菇去根、娃娃菜切段沸水焯烫1分钟铺入碗底。",
+            "深锅放10g油爆香蒜末和黄灯笼辣椒酱，加1.5碗清水、米醋、剩余生抽和盐煮出金汤。",
+            "分散滑入牛肉薄片烫煮40秒至变色熟透，连汤带肉倒在金针菇娃娃菜上，撒小米辣即可。"
+          ],
+          tip: "把高脂肪雪花肥牛换成纯瘦吊龙肉片，热量减半却同样酸辣过瘾。"
+        },
+        {
+          id: "dn_13",
+          name: "清蒸鲈鱼柳配金针菇西兰花 + 蒸铁棍山药",
+          flavor: "零油烟高蛋白",
           singleKcal: 390,
           macros: { c: 49, p: 25, f: 10 },
-          tip: "番茄巴沙鱼/龙利鱼片无刺又滑嫩，加一抓菠菜叶同煮，酸汤开胃、蛋白质拉满，晚餐吃完毫无腹担。",
-          dishes: [
-            {
-              name: "酸汤番茄菠菜滑龙利鱼片 + 杂粮饭",
-              flavor: "酸汤无刺滑嫩",
-              singleKcal: 390,
-              macros: { c: 49, p: 25, f: 10 },
-              ingredients: [
-                { name: "龙利鱼/巴沙鱼柳(切片)", dual: "260g", single: "130g" },
-                { name: "熟番茄丁+新鲜菠菜段", dual: "番茄260g/菠菜160g", single: "番茄130g/菠菜80g" },
-                { name: "大米+燕麦米(生重)", dual: "115g", single: "57.5g" },
-                { name: "食用油", dual: "11g", single: "5.5g" },
-                { name: "生抽、食盐、白胡椒粉、淀粉", dual: "生抽8g/盐1.5g/淀粉4g", single: "减半" }
-              ],
-              steps: [
-                "龙利鱼斜刀切片，加白胡椒粉、4g生抽和淀粉抓匀；菠菜沸水烫15秒去草酸捞出。",
-                "不粘锅放11g油炒香蒜末，倒入番茄丁炒出沙后加1.5碗清水煮沸。",
-                "分散滑入鱼片煮1.5分钟至变白熟透，放入烫好的菠菜和剩余生抽、盐调味，配小碗杂粮饭享用。"
-              ]
-            }
-          ]
+          ingredients: [
+            { name: "去刺鲈鱼柳(切厚片)", dual: "240g", single: "120g" },
+            { name: "西蓝花小朵+金针菇", dual: "西蓝花160g/金针菇120g", single: "减半" },
+            { name: "铁棍山药(带皮生重)", dual: "360g", single: "180g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "蒸鱼豉油、姜丝、葱丝", dual: "蒸鱼豉油14g/姜葱15g", single: "减半" }
+          ],
+          steps: [
+            "铁棍山药切段与铺好金针菇、鲈鱼柳的深盘一同上蒸锅，大火蒸8分钟（最后2分钟放入西蓝花）。",
+            "出锅倒掉盘底多余汁水，放上葱姜丝，淋蒸鱼豉油。",
+            "小勺烧热10g油淋在葱姜丝上激出香味，山药剥皮直接当晚餐主食。"
+          ],
+          tip: "鲈鱼富含优质蛋白与DHA，搭配健脾养胃的铁棍山药，晚间消化吸收极佳。"
+        },
+        {
+          id: "dn_14",
+          name: "韩式大酱豆腐西葫芦瘦肉汤 + 杂粮饭",
+          flavor: "韩式醇厚酱汤",
+          singleKcal: 390,
+          macros: { c: 49, p: 24, f: 11 },
+          ingredients: [
+            { name: "瘦猪里脊肉片(或瘦牛肉片)", dual: "150g", single: "75g" },
+            { name: "北豆腐(切块)+西葫芦半圆片", dual: "豆腐160g/西葫芦180g", single: "豆腐80g/西葫芦90g" },
+            { name: "鲜香菇片+洋葱丝+青椒圈", dual: "香菇80g/洋葱50g/青椒30g", single: "减半" },
+            { name: "大米+黑米(生重)", dual: "115g", single: "57.5g" },
+            { name: "食用油", dual: "9g", single: "4.5g" },
+            { name: "韩式大酱(黄豆酱)、蒜末、辣椒粉", dual: "大酱18g/蒜10g/辣椒粉2g", single: "减半" }
+          ],
+          steps: [
+            "深锅放9g油炒香瘦肉片、洋葱丝和蒜末，加2碗清水煮开，用滤网化开韩式大酱。",
+            "放入豆腐块、香菇片和西葫芦片中火煮5分钟至软糯入味。",
+            "撒入辣椒粉和青椒圈再煮30秒即可，配小碗黑米饭暖胃又饱腹。"
+          ],
+          tip: "韩式大酱富含发酵大豆蛋白，无需额外放盐和味精，汤底醇厚鲜美。"
+        },
+        {
+          id: "dn_15",
+          name: "白灼秋葵鲜虾仁配荷包蛋 + 蒸甜糯玉米",
+          flavor: "极简原味轻食",
+          singleKcal: 390,
+          macros: { c: 49, p: 25, f: 10 },
+          ingredients: [
+            { name: "鲜剥青虾仁+鸡蛋1个", dual: "虾仁200g+鸡蛋1个", single: "虾仁100g+半个蛋" },
+            { name: "嫩秋葵(洗净去蒂)", dual: "280g", single: "140g" },
+            { name: "甜糯玉米棒(可食部分)", dual: "260g", single: "130g" },
+            { name: "香油/橄榄油", dual: "10g", single: "5g" },
+            { name: "生抽、陈醋、蒜末、小米辣", dual: "生抽12g/醋8g/蒜10g/辣4g", single: "减半" }
+          ],
+          steps: [
+            "玉米切段上锅蒸10分钟；另起小锅烧水，秋葵整根焯烫1.5分钟捞出对半切开摆盘。",
+            "利用同一锅沸水下入虾仁煮1.5分钟捞出，转微沸小火打入1个鸡蛋焖成水波蛋。",
+            "碗中用生抽、陈醋、蒜末、小米辣和香油调成万能蘸汁，蘸食虾仁和秋葵清爽无负担。"
+          ],
+          tip: "秋葵黏液蛋白保护胃黏膜，一锅水依次烫熟蔬菜、虾仁和鸡蛋，连油烟机都不用开。"
+        },
+        {
+          id: "dn_16",
+          name: "番茄菌菇烩魔芋丝滑鱼片 + 小碗杂粮饭",
+          flavor: "酸甜滑嫩暖煲",
+          singleKcal: 390,
+          macros: { c: 49, p: 25, f: 10 },
+          ingredients: [
+            { name: "龙利鱼/巴沙鱼柳(切片)", dual: "240g", single: "120g" },
+            { name: "魔芋丝结+蟹味菇+熟番茄丁", dual: "魔芋丝160g/蟹味菇100g/番茄220g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "115g", single: "57.5g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "生抽、食盐、白胡椒、淀粉", dual: "生抽8g/盐1.5g/淀粉4g", single: "减半" }
+          ],
+          steps: [
+            "鱼柳切片加白胡椒、4g生抽和淀粉抓匀；魔芋丝沸水焯1分钟去碱味。",
+            "深锅放10g油炒香葱花，倒入番茄丁炒出浓沙，加1.5碗清水、蟹味菇和魔芋丝煮3分钟。",
+            "逐片滑入鱼片煮1.5分钟至变白熟透，加剩余生抽和盐调味出锅。"
+          ],
+          tip: "魔芋丝几乎零热量，混在番茄鱼汤里嗦粉感十足，配半碗杂粮饭完美控卡。"
+        },
+        {
+          id: "dn_17",
+          name: "蒜蓉粉丝蒸扇贝肉/花甲肉配娃娃菜",
+          flavor: "海鲜蒜蓉一盘蒸",
+          singleKcal: 385,
+          macros: { c: 48, p: 24, f: 11 },
+          ingredients: [
+            { name: "鲜扇贝肉/去壳花甲肉", dual: "240g", single: "120g" },
+            { name: "娃娃菜(切长条)", dual: "300g", single: "150g" },
+            { name: "龙口绿豆粉丝(干重泡软)", dual: "100g", single: "50g" },
+            { name: "蒜末、小米辣、小葱花", dual: "蒜20g/辣5g/葱10g", single: "减半" },
+            { name: "食用油", dual: "13g", single: "6.5g" },
+            { name: "生抽、蚝油、料酒", dual: "生抽12g/蚝油6g/料酒8g", single: "减半" }
+          ],
+          steps: [
+            "粉丝温水泡软剪短；贝肉加料酒抓洗沥干；锅放13g油小火炒香蒜末、小米辣、生抽和蚝油成蒜蓉酱。",
+            "深盘底部铺娃娃菜条，中间铺粉丝，最上层铺贝肉并淋满蒜蓉酱。",
+            "蒸锅上汽后大火蒸7分钟，出锅撒葱花即可，粉丝直接替代主食。"
+          ],
+          tip: "纯贝肉去壳处理省时省力，高蛋白低脂肪，搭配吸收汤汁的粉丝超级鲜甜。"
+        },
+        {
+          id: "dn_18",
+          name: "口蘑芦笋滑炒鸡胸片 + 蒸贝贝南瓜",
+          flavor: "西式轻食双拼",
+          singleKcal: 390,
+          macros: { c: 49, p: 24, f: 11 },
+          ingredients: [
+            { name: "新鲜鸡胸肉(切薄片)", dual: "170g", single: "85g" },
+            { name: "鲜口蘑片+嫩芦笋段", dual: "口蘑160g/芦笋180g", single: "口蘑80g/芦笋90g" },
+            { name: "贝贝小南瓜(去籽净重)", dual: "340g", single: "170g" },
+            { name: "橄榄油/食用油", dual: "11g", single: "5.5g" },
+            { name: "生抽、黑胡椒碎、海盐", dual: "生抽8g/黑椒2g/盐1g", single: "减半" }
+          ],
+          steps: [
+            "贝贝南瓜切块上锅蒸12分钟当主食；鸡胸肉切片加4g生抽、黑胡椒抓匀；芦笋沸水焯30秒。",
+            "不粘锅放11g油下口蘑片煎出水分焦香，滑入鸡片炒至变白。",
+            "倒入芦笋段，加剩余生抽、海盐和黑胡椒大火翻炒30秒出锅。"
+          ],
+          tip: "口蘑与芦笋都是低卡高纤食材，搭配粉糯贝贝南瓜，晚餐吃得像高级轻食餐厅。"
+        },
+        {
+          id: "dn_19",
+          name: "潮汕风味紫菜牛肉丸汤煮生菜 + 杂粮饭",
+          flavor: "Q弹牛肉丸汤煲",
+          singleKcal: 395,
+          macros: { c: 49, p: 25, f: 11 },
+          ingredients: [
+            { name: "纯牛肉丸(高含肉量切半)", dual: "180g", single: "90g" },
+            { name: "免洗紫菜+球生菜/油麦菜", dual: "紫菜10g/生菜240g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "115g", single: "57.5g" },
+            { name: "蒜头酥/香油", dual: "8g", single: "4g" },
+            { name: "食盐、白胡椒粉、芹菜粒", dual: "盐2g/胡椒1g/芹菜15g", single: "减半" }
+          ],
+          steps: [
+            "牛肉丸对半切开（更易煮熟入味）；汤锅加2碗清水和牛肉丸中火煮4分钟。",
+            "放入撕碎的紫菜和球生菜煮1分钟至断生。",
+            "加盐和白胡椒粉调味，撒上灵魂香芹粒和少许蒜头酥/香油即可，配小碗杂粮饭。"
+          ],
+          tip: "挑选配料表第一位是牛肉的高含肉量牛肉丸，5分钟就能煮出一锅地道的潮汕夜宵风鲜汤。"
+        },
+        {
+          id: "dn_20",
+          name: "虾仁豆腐蔬菜杂烩羹 + 蒸红心蜜薯",
+          flavor: "温润养胃浓羹",
+          singleKcal: 385,
+          macros: { c: 48, p: 24, f: 11 },
+          ingredients: [
+            { name: "鲜剥虾仁(切小粒)+嫩豆腐丁", dual: "虾仁160g+豆腐160g", single: "虾仁80g+豆腐80g" },
+            { name: "西蓝花碎+胡萝卜碎+玉米粒", dual: "西蓝花120g/胡萝卜60g/玉米40g", single: "减半" },
+            { name: "红心蜜薯(生重)", dual: "280g", single: "140g" },
+            { name: "香油/食用油", dual: "10g", single: "5g" },
+            { name: "食盐、白胡椒粉、水淀粉", dual: "盐2g/胡椒1g/淀粉8g", single: "减半" }
+          ],
+          steps: [
+            "红薯切块上锅蒸12分钟；锅放10g油炒香虾仁粒和胡萝卜碎，加2碗清水、豆腐丁和玉米粒煮开。",
+            "放入西蓝花碎煮1.5分钟，加盐和白胡椒粉调味。",
+            "淋入水淀粉边倒边搅至汤羹顺滑浓稠即可，配蒸红薯暖胃又好消化。"
+          ],
+          tip: "把食材全部切成小丁煮成一锅温润翡翠白玉羹，特别适合晚上胃口不佳或想吃热乎汤羹时。"
+        },
+        {
+          id: "dn_21",
+          name: "酱烧茄子土豆焖鸡胸块 + 小碗杂粮饭",
+          flavor: "东北炖菜低脂版",
+          singleKcal: 390,
+          macros: { c: 49, p: 24, f: 11 },
+          ingredients: [
+            { name: "新鲜鸡胸肉(切块)", dual: "170g", single: "85g" },
+            { name: "紫皮长茄块+黄心土豆块", dual: "茄子200g/土豆140g", single: "茄子100g/土豆70g" },
+            { name: "青椒块、蒜末、葱花", dual: "青椒80g/蒜12g/葱10g", single: "减半" },
+            { name: "大米+糙米(生重)", dual: "85g", single: "42.5g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "黄豆酱、生抽、老抽", dual: "黄豆酱8g/生抽8g/老抽2g", single: "减半" }
+          ],
+          steps: [
+            "茄子切滚刀块撒少许盐抓腌5分钟挤去黑水；鸡胸肉切块加4g生抽抓匀。",
+            "不粘锅放10g油爆香葱蒜和黄豆酱，下鸡块和土豆块翻炒1分钟，加1碗热水盖盖焖5分钟。",
+            "放入挤干水的茄子块再焖3分钟，最后撒青椒块大火收汁即可，配小半碗杂粮饭。"
+          ],
+          tip: "土豆和茄子炖得绵软入味，汤汁裹满低脂鸡胸块，温暖又饱腹。"
+        },
+        {
+          id: "dn_22",
+          name: "海带排骨(纯瘦小排)白萝卜清汤 + 杂粮饭",
+          flavor: "经典家常滋补汤",
+          singleKcal: 395,
+          macros: { c: 49, p: 24, f: 11 },
+          ingredients: [
+            { name: "精瘦猪小排(剔去肥油)", dual: "200g", single: "100g" },
+            { name: "水发海带结+白萝卜块", dual: "海带160g/白萝卜220g", single: "海带80g/萝卜110g" },
+            { name: "大米+燕麦米(生重)", dual: "115g", single: "57.5g" },
+            { name: "食用油", dual: "4g", single: "2g" },
+            { name: "食盐、白胡椒粉、姜片、葱花", dual: "盐2.5g/胡椒1g/姜10g", single: "减半" }
+          ],
+          steps: [
+            "精瘦小排冷水下锅加姜片煮沸撇去浮沫捞出洗净。",
+            "汤锅滴4g油煎香姜片，放入小排和海带结，冲入足量开水大火煮15分钟（高压锅8分钟更快）。",
+            "放入白萝卜块再煮8分钟至萝卜透明软甜，加盐和白胡椒粉调味撒葱花出锅。"
+          ],
+          tip: "海带和白萝卜都是刮油消肿好帮手，剔除可见肥油的精瘦小排炖汤鲜美不腻。"
+        },
+        {
+          id: "dn_23",
+          name: "凉拌麻酱鸡丝黄瓜木耳 + 蒸铁棍山药",
+          flavor: "老北京麻酱凉面风",
+          singleKcal: 395,
+          macros: { c: 49, p: 25, f: 11 },
+          ingredients: [
+            { name: "去皮鸡胸肉(煮熟撕丝)", dual: "180g", single: "90g" },
+            { name: "黄瓜丝+泡发黑木耳丝", dual: "黄瓜220g/木耳80g", single: "黄瓜110g/木耳40g" },
+            { name: "铁棍山药(带皮生重)", dual: "360g", single: "180g" },
+            { name: "纯芝麻酱(用温水澥开)", dual: "14g", single: "7g" },
+            { name: "生抽、香醋、蒜泥、零卡代糖", dual: "生抽12g/醋10g/蒜10g/代糖2g", single: "减半" }
+          ],
+          steps: [
+            "铁棍山药切段上锅蒸12分钟；鸡胸肉冷水加葱姜煮10分钟捞出撕丝；木耳焯水1分钟切丝。",
+            "纯芝麻酱加2勺温水少量多次顺时针澥成顺滑流质，加入生抽、香醋、蒜泥和代糖搅匀。",
+            "将鸡丝、黄瓜丝和木耳丝放碗中，淋上灵魂麻酱汁拌匀，配蒸山药超满足。"
+          ],
+          tip: "用14g纯芝麻酱澥开代替炒菜油，既有浓郁麻酱香又精准控制健康脂肪摄入。"
+        },
+        {
+          id: "dn_24",
+          name: "丝瓜毛豆仁炒鸡蛋 + 蒸紫薯",
+          flavor: "江南清新家常炒",
+          singleKcal: 390,
+          macros: { c: 49, p: 24, f: 11 },
+          ingredients: [
+            { name: "新鲜鸡蛋(打散)", dual: "3个(约165g)", single: "1.5个(82.5g)" },
+            { name: "去皮丝瓜块+去壳鲜毛豆仁", dual: "丝瓜260g/毛豆80g", single: "丝瓜130g/毛豆40g" },
+            { name: "蒸紫薯(去皮生重)", dual: "280g", single: "140g" },
+            { name: "食用油", dual: "8g", single: "4g" },
+            { name: "食盐、白胡椒粉、蒜片", dual: "盐2g/胡椒1g/蒜8g", single: "减半" }
+          ],
+          steps: [
+            "紫薯切块上锅蒸12分钟；鲜毛豆仁沸水焯烫2分钟至断生捞出；鸡蛋加少许盐打散。",
+            "不粘锅放8g油滑炒鸡蛋至凝固盛出；原锅爆香蒜片，倒入丝瓜块和毛豆仁中火翻炒1.5分钟至丝瓜变软。",
+            "倒回炒蛋，加盐和白胡椒粉翻匀出锅，清甜鲜美配紫薯吃。"
+          ],
+          tip: "毛豆仁提供优质植物蛋白和膳食纤维，搭配滑嫩丝瓜和鸡蛋，清爽不油腻。"
+        },
+        {
+          id: "dn_25",
+          name: "番茄金针菇龙利鱼豆腐汤 + 杂粮饭",
+          flavor: "酸汤无刺滑嫩",
+          singleKcal: 390,
+          macros: { c: 49, p: 25, f: 10 },
+          ingredients: [
+            { name: "龙利鱼/巴沙鱼柳(切片)", dual: "220g", single: "110g" },
+            { name: "嫩豆腐+金针菇+熟番茄丁", dual: "豆腐120g/金针菇100g/番茄240g", single: "减半" },
+            { name: "大米+燕麦米(生重)", dual: "115g", single: "57.5g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "生抽、食盐、白胡椒、淀粉", dual: "生抽8g/盐1.5g/淀粉4g", single: "减半" }
+          ],
+          steps: [
+            "龙利鱼切片加白胡椒、4g生抽和淀粉抓匀；深锅放10g油炒香葱花和番茄丁至出沙。",
+            "加1.5碗清水、豆腐块和金针菇煮开3分钟。",
+            "分散滑入鱼片煮1.5分钟至变白熟透，加剩余生抽和盐调味出锅，配小碗杂粮饭。"
+          ],
+          tip: "鱼肉与嫩豆腐双重高蛋白加持，汤底酸甜浓郁，晚上吃毫无腹担。"
+        },
+        {
+          id: "dn_26",
+          name: "口蘑青菜虾仁鸡蛋面片/疙瘩汤",
+          flavor: "一锅暖胃快手汤面",
+          singleKcal: 390,
+          macros: { c: 49, p: 25, f: 10 },
+          ingredients: [
+            { name: "鲜剥虾仁+鸡蛋1个", dual: "虾仁180g+鸡蛋1个", single: "虾仁90g+半个蛋" },
+            { name: "鲜口蘑片+小白菜/菠菜段", dual: "口蘑140g/小白菜180g", single: "减半" },
+            { name: "全麦面粉(拨鱼/疙瘩)或杂粮面片", dual: "115g(干重)", single: "57.5g(干重)" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "生抽、食盐、白胡椒、葱花", dual: "生抽8g/盐2g/胡椒1g", single: "减半" }
+          ],
+          steps: [
+            "全麦面粉加少许水搅成小面疙瘩（或直接用现成全麦小面片）；汤锅放10g油爆香葱花，下口蘑片炒软。",
+            "冲入2.5碗清水煮沸，下入全麦面疙瘩/面片中火煮3分钟至熟。",
+            "放入虾仁和小白菜煮1.5分钟，淋入打散的鸡蛋液形成蛋花，加生抽、盐和白胡椒调味出锅。"
+          ],
+          tip: "主食、海鲜、鸡蛋和蔬菜全在一碗汤里，不用另煮米饭，雨天或加班夜吃一碗超治愈。"
+        },
+        {
+          id: "dn_27",
+          name: "豉油皇白灼菜心滑牛肉片 + 蒸红薯",
+          flavor: "粤式清爽快手",
+          singleKcal: 390,
+          macros: { c: 49, p: 25, f: 10 },
+          ingredients: [
+            { name: "牛里脊/吊龙(切薄片)", dual: "170g", single: "85g" },
+            { name: "广东菜心(洗净整根)", dual: "300g", single: "150g" },
+            { name: "红心蜜薯(生重)", dual: "300g", single: "150g" },
+            { name: "食用油", dual: "10g", single: "5g" },
+            { name: "蒸鱼豉油/生抽、葱姜丝、淀粉", dual: "豉油14g/葱姜15g/淀粉4g", single: "减半" }
+          ],
+          steps: [
+            "红薯切块上锅蒸12分钟；牛肉片加4g生抽、少许水和淀粉抓匀锁水。",
+            "煮锅烧开水，加几滴油将菜心焯烫45秒至翠绿捞出摆盘；利用同一锅微沸水滑入牛肉片烫35秒至变色捞出铺在菜心上。",
+            "放上葱姜丝，淋剩余蒸鱼豉油，小勺烧热10g油泼香即可。"
+          ],
+          tip: "一锅水同时搞定白灼菜心和嫩滑牛肉，少油清爽、零油烟。"
+        },
+        {
+          id: "dn_28",
+          name: "冬瓜海米粉丝汤卧荷包蛋 + 小碗杂粮饭",
+          flavor: "清鲜快手家常汤",
+          singleKcal: 385,
+          macros: { c: 48, p: 24, f: 11 },
+          ingredients: [
+            { name: "鸡蛋2个+淡干海米/虾仁干", dual: "鸡蛋2个+海米30g", single: "鸡蛋1个+海米15g" },
+            { name: "去皮冬瓜片+龙口粉丝(干重)", dual: "冬瓜300g/粉丝40g", single: "冬瓜150g/粉丝20g" },
+            { name: "大米+糙米(生重)", dual: "80g", single: "40g" },
+            { name: "香油/食用油", dual: "9g", single: "4.5g" },
+            { name: "食盐、白胡椒粉、香菜/葱花", dual: "盐2g/胡椒1g/葱10g", single: "减半" }
+          ],
+          steps: [
+            "海米温水泡发10分钟；汤锅放9g油爆香葱花和海米，倒入冬瓜片翻炒1分钟，加2碗开水煮沸。",
+            "放入泡软的粉丝煮2分钟，转小火打入2个鸡蛋焖煮3分钟至定型。",
+            "加盐和白胡椒粉调味，撒香菜出锅，配小半碗杂粮饭暖胃消肿。"
+          ],
+          tip: "海米天然提鲜，不用鸡精味精汤底就鲜美无比，粉丝+半碗杂粮饭精准控碳。"
+        },
+        {
+          id: "dn_29",
+          name: "凉拌三丝(鸡胸丝+胡萝卜丝+菠菜) + 蒸玉米",
+          flavor: "维A维C高蛋白冷拼",
+          singleKcal: 390,
+          macros: { c: 49, p: 25, f: 10 },
+          ingredients: [
+            { name: "去皮鸡胸肉(煮熟撕丝)", dual: "190g", single: "95g" },
+            { name: "新鲜菠菜段+胡萝卜丝", dual: "菠菜220g/胡萝卜100g", single: "菠菜110g/胡萝卜50g" },
+            { name: "甜糯玉米棒(可食部分)", dual: "260g", single: "130g" },
+            { name: "熟白芝麻+香油", dual: "芝麻4g+香油8g", single: "减半" },
+            { name: "生抽、香醋、蒜末、小米辣", dual: "生抽12g/醋10g/蒜10g/辣4g", single: "减半" }
+          ],
+          steps: [
+            "玉米切段上锅蒸10分钟；鸡胸肉冷水加葱姜煮10分钟捞出撕丝。",
+            "煮锅烧水，胡萝卜丝焯烫30秒、菠菜焯烫20秒去草酸捞出过凉挤干水分。",
+            "将鸡丝、菠菜和胡萝卜丝放一大碗，淋生抽、香醋、蒜末、小米辣、香油和白芝麻拌匀即可。"
+          ],
+          tip: "菠菜补铁、胡萝卜补维A，全部水煮焯拌零油烟，10分钟清爽开吃。"
+        },
+        {
+          id: "dn_30",
+          name: "日式关东煮风味魔芋豆腐鸡肉丸锅 + 杂粮饭",
+          flavor: "暖心便利店风味锅",
+          singleKcal: 390,
+          macros: { c: 49, p: 24, f: 11 },
+          ingredients: [
+            { name: "自制/低脂鸡肉丸(或去皮鸡腿块)", dual: "170g", single: "85g" },
+            { name: "白萝卜块+魔芋丝结+北豆腐块", dual: "萝卜200g/魔芋丝140g/豆腐120g", single: "减半" },
+            { name: "海带结+娃娃菜叶", dual: "海带80g/娃娃菜120g", single: "减半" },
+            { name: "大米+黑米(生重)", dual: "115g", single: "57.5g" },
+            { name: "香油/食用油", dual: "8g", single: "4g" },
+            { name: "日式昆布木鱼花汤料(或生抽+蚝油)", dual: "生抽14g/蚝油6g/代糖2g", single: "减半" }
+          ],
+          steps: [
+            "白萝卜切厚圆块十字划刀，与海带结、鸡肉丸一起入锅加2.5碗清水和调味料中火煮10分钟。",
+            "放入豆腐块和魔芋丝结再煮4分钟吸饱汤汁。",
+            "最后放入娃娃菜烫1分钟，出锅滴少许香油，配小碗黑米饭暖心又低卡。"
+          ],
+          tip: "把便利店关东煮搬回家！海量低卡白萝卜、海带和魔芋丝带来超大饱腹感，热量却极低。"
         }
       ]
     };
 
-    let currentSelection = {
+    // 当前选中的早、午、晚餐索引
+    let selectedState = {
       breakfast: 0,
       lunch: 0,
       dinner: 0
     };
 
-    function renderMeal(mealType, index) {
-      const mealData = RECIPE_DB[mealType][index];
-      const container = document.getElementById(`content-${mealType}`);
-      const kcalLabel = document.getElementById(`kcal-${mealType}`);
+    let currentGroupFilter = "all";
 
-      kcalLabel.textContent = `单人约 ${mealData.singleKcal} kcal（双人 ${mealData.singleKcal * 2} kcal）`;
+    // 生成左侧点餐菜单
+    function buildSidebarMenu() {
+      const container = document.getElementById("sidebar-scroll");
+      const meta = [
+        { key: "breakfast", label: "🐣 快手早餐 (6套)", cls: "bf", prefix: "早" },
+        { key: "lunch", label: "🐱 一锅出午餐 (30套)", cls: "lu", prefix: "午" },
+        { key: "dinner", label: "🐶 一锅出晚餐 (30套)", cls: "dn", prefix: "晚" }
+      ];
 
       let html = "";
-      mealData.dishes.forEach((dish) => {
-        const ingHtml = dish.ingredients
-          .map(
-            (ing) => `
-            <span class="ing-chip" onclick="this.classList.toggle('checked')" role="button" tabindex="0">
-              ${ing.name} <strong>${ing.dual}</strong><span class="single-note"> (单人${ing.single})</span>
-            </span>`
-          )
+      meta.forEach((sec) => {
+        const list = ALL_RECIPES[sec.key];
+        const itemsHtml = list
+          .map((item, idx) => {
+            const code = `${sec.prefix}${String(idx + 1).padStart(2, "0")}`;
+            const shortName = item.name.split("+")[0].trim();
+            const isSelected = selectedState[sec.key] === idx ? "selected" : "";
+            const searchKey = `${code} ${item.name} ${item.flavor} ${item.ingredients.map((i) => i.name).join(" ")}`;
+
+            return `
+              <li data-search="${searchKey}">
+                <button type="button"
+                  class="menu-item-btn ${isSelected}"
+                  data-meal="${sec.key}"
+                  data-idx="${idx}"
+                  onclick="selectMeal('${sec.key}', ${idx})">
+                  <span class="menu-item-left">
+                    <span class="menu-num">${code}</span>
+                    <span class="menu-name-text" title="${item.name}">${shortName}</span>
+                  </span>
+                  <span class="selected-badge">已选</span>
+                </button>
+              </li>
+            `;
+          })
           .join("");
 
-        const stepsHtml = dish.steps.map((step) => `<li>${step}</li>`).join("");
-        const methodTitle = mealType === "breakfast" ? "⏱️ 5-10分钟快手备餐" : "👩‍🍳 一锅出省心做法";
-        const m = dish.macros || mealData.macros;
-
         html += `
-          <div class="dish-item">
-            <div class="dish-header">
-              <div class="dish-name">🥘 ${dish.name}</div>
-              <div class="dish-meta-tags">
-                <span class="flavor-tag">${dish.flavor}</span>
-                <span class="dish-kcal-pill">${dish.singleKcal} kcal/人</span>
-                <span class="dish-macro-pill">碳${m.c}g · 蛋${m.p}g · 脂${m.f}g</span>
-              </div>
-            </div>
-
-            <div class="section-label">
-              <span>⚖️ 精确生重（点选划掉）</span>
-              <span class="portion-hint">粗体为双人总重</span>
-            </div>
-            <div class="ingredients-list">${ingHtml}</div>
-
-            <div class="section-label">
-              <span>${methodTitle}</span>
-            </div>
-            <ol class="steps-list">${stepsHtml}</ol>
+          <div class="menu-group" data-group="${sec.key}">
+            <div class="menu-group-title ${sec.cls}">${sec.label}</div>
+            <ul class="menu-list">${itemsHtml}</ul>
           </div>
         `;
       });
 
-      html += `<div class="tip-box">🐰 <strong>营养师小贴士：</strong>${mealData.tip}</div>`;
-
       container.innerHTML = html;
+    }
+
+    // 渲染主界面中指定餐次（只展示选中的那一套）
+    function renderSelectedMeal(mealType) {
+      const idx = selectedState[mealType];
+      const item = ALL_RECIPES[mealType][idx];
+      const prefixMap = { breakfast: "早", lunch: "午", dinner: "晚" };
+      const code = `${prefixMap[mealType]}${String(idx + 1).padStart(2, "0")}`;
+
+      document.getElementById(`kcal-${mealType}`).textContent =
+        `单人约 ${item.singleKcal} kcal（双人 ${item.singleKcal * 2} kcal）`;
+      document.getElementById(`code-${mealType}`).textContent = code;
+
+      const ingHtml = item.ingredients
+        .map(
+          (ing) => `
+          <span class="ing-chip" onclick="this.classList.toggle('checked')" role="button" tabindex="0">
+            ${ing.name} <strong>${ing.dual}</strong><span class="single-note"> (单人${ing.single})</span>
+          </span>`
+        )
+        .join("");
+
+      const stepsHtml = item.steps.map((s) => `<li>${s}</li>`).join("");
+      const methodTitle = mealType === "breakfast" ? "⏱️ 5-10分钟快手备餐" : "👩‍🍳 一锅出省心做法";
+      const m = item.macros;
+
+      const container = document.getElementById(`content-${mealType}`);
+      container.innerHTML = `
+        <div class="dish-item">
+          <div class="dish-header">
+            <div class="dish-name">🥘 ${item.name}</div>
+            <div class="dish-meta-tags">
+              <span class="flavor-tag">${item.flavor}</span>
+              <span class="dish-kcal-pill">${item.singleKcal} kcal/人</span>
+              <span class="dish-macro-pill">碳${m.c}g · 蛋${m.p}g · 脂${m.f}g</span>
+            </div>
+          </div>
+
+          <div class="section-label">
+            <span>⚖️ 精确生重（点选划掉）</span>
+            <span class="portion-hint">粗体为双人总重</span>
+          </div>
+          <div class="ingredients-list">${ingHtml}</div>
+
+          <div class="section-label">
+            <span>${methodTitle}</span>
+          </div>
+          <ol class="steps-list">${stepsHtml}</ol>
+        </div>
+        <div class="tip-box">🐰 <strong>营养师小贴士：</strong>${item.tip}</div>
+      `;
+
       container.classList.remove("pop-in");
       void container.offsetWidth;
       container.classList.add("pop-in");
     }
 
-    function updateCaloriesDashboard() {
-      const bfData = RECIPE_DB.breakfast[currentSelection.breakfast];
-      const luData = RECIPE_DB.lunch[currentSelection.lunch];
-      const dnData = RECIPE_DB.dinner[currentSelection.dinner];
+    // 更新顶部总热量和营养素仪表盘
+    function updateDashboard() {
+      const bf = ALL_RECIPES.breakfast[selectedState.breakfast];
+      const lu = ALL_RECIPES.lunch[selectedState.lunch];
+      const dn = ALL_RECIPES.dinner[selectedState.dinner];
 
-      const bf = bfData.singleKcal;
-      const lu = luData.singleKcal;
-      const dn = dnData.singleKcal;
-
-      const singleTotal = bf + lu + dn;
+      const singleTotal = bf.singleKcal + lu.singleKcal + dn.singleKcal;
       const dualTotal = singleTotal * 2;
 
-      const totalC = bfData.macros.c + luData.macros.c + dnData.macros.c;
-      const totalP = bfData.macros.p + luData.macros.p + dnData.macros.p;
-      const totalF = bfData.macros.f + luData.macros.f + dnData.macros.f;
+      const totalC = bf.macros.c + lu.macros.c + dn.macros.c;
+      const totalP = bf.macros.p + lu.macros.p + dn.macros.p;
+      const totalF = bf.macros.f + lu.macros.f + dn.macros.f;
 
       const macroKcal = totalC * 4 + totalP * 4 + totalF * 9;
       const pctC = Math.round(((totalC * 4) / macroKcal) * 100);
@@ -1780,19 +2400,14 @@
 
       document.getElementById("single-total-kcal").textContent = singleTotal;
       document.getElementById("dual-total-kcal").textContent = dualTotal;
-      document.getElementById("float-single-kcal").textContent = singleTotal;
-
-      document.getElementById("nav-bf-kcal").textContent = `${bf}kcal`;
-      document.getElementById("nav-lu-kcal").textContent = `${lu}kcal`;
-      document.getElementById("nav-dn-kcal").textContent = `${dn}kcal`;
 
       const pct = Math.min(100, Math.round((singleTotal / 1300) * 100));
       document.getElementById("kcal-progress").style.width = `${pct}%`;
 
       document.getElementById("kcal-breakdown").innerHTML = `
-        <span>🐣 早餐：<strong>${bf}</strong> kcal</span>
-        <span>🐱 午餐：<strong>${lu}</strong> kcal</span>
-        <span>🐶 晚餐：<strong>${dn}</strong> kcal</span>
+        <span>🐣 早餐：<strong>${bf.singleKcal}</strong> kcal</span>
+        <span>🐱 午餐：<strong>${lu.singleKcal}</strong> kcal</span>
+        <span>🐶 晚餐：<strong>${dn.singleKcal}</strong> kcal</span>
       `;
 
       document.getElementById("macro-pills").innerHTML = `
@@ -1802,41 +2417,57 @@
       `;
     }
 
-    function refreshSingleMeal(mealType) {
-      const list = RECIPE_DB[mealType];
-      if (list.length <= 1) return;
-      let nextIdx;
-      do {
-        nextIdx = Math.floor(Math.random() * list.length);
-      } while (nextIdx === currentSelection[mealType]);
+    // 点击左侧菜单切换对应餐次
+    function selectMeal(mealType, idx) {
+      selectedState[mealType] = idx;
 
-      currentSelection[mealType] = nextIdx;
-      renderMeal(mealType, nextIdx);
-      updateCaloriesDashboard();
-    }
-
-    function generateAllMeals() {
-      ["breakfast", "lunch", "dinner"].forEach((mealType) => {
-        const list = RECIPE_DB[mealType];
-        let nextIdx;
-        if (list.length > 1) {
-          do {
-            nextIdx = Math.floor(Math.random() * list.length);
-          } while (nextIdx === currentSelection[mealType]);
-        } else {
-          nextIdx = 0;
-        }
-        currentSelection[mealType] = nextIdx;
-        renderMeal(mealType, nextIdx);
+      // 更新左侧按钮高亮状态
+      document.querySelectorAll(`.menu-item-btn[data-meal="${mealType}"]`).forEach((btn) => {
+        btn.classList.toggle("selected", Number(btn.getAttribute("data-idx")) === idx);
       });
-      updateCaloriesDashboard();
+
+      renderSelectedMeal(mealType);
+      updateDashboard();
+      closeMobileMenu();
     }
 
-    // JS 成功执行时隐藏静态提示条并初始化交互
+    // 搜索过滤菜单
+    function filterMenu(keyword) {
+      const kw = keyword.trim().toLowerCase();
+      document.querySelectorAll(".menu-list li").forEach((li) => {
+        const text = (li.getAttribute("data-search") || "").toLowerCase();
+        li.style.display = !kw || text.includes(kw) ? "" : "none";
+      });
+    }
+
+    // 切换左侧菜单分类标签
+    function filterGroup(group, btnEl) {
+      currentGroupFilter = group;
+      document.querySelectorAll(".filter-tab").forEach((b) => b.classList.remove("active"));
+      btnEl.classList.add("active");
+
+      document.querySelectorAll(".menu-group").forEach((grp) => {
+        const gName = grp.getAttribute("data-group");
+        grp.style.display = group === "all" || group === gName ? "" : "none";
+      });
+    }
+
+    function openMobileMenu() {
+      document.getElementById("sidebar").classList.add("open");
+      document.getElementById("sidebar-backdrop").classList.add("show");
+    }
+
+    function closeMobileMenu() {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebar-backdrop").classList.remove("show");
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
-      const notice = document.getElementById("wechat-notice");
-      if (notice) notice.style.display = "none";
-      generateAllMeals();
+      buildSidebarMenu();
+      renderSelectedMeal("breakfast");
+      renderSelectedMeal("lunch");
+      renderSelectedMeal("dinner");
+      updateDashboard();
     });
   </script>
 </body>
